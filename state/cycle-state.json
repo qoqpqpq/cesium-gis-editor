@@ -1,5 +1,5 @@
 {
-  "current_cycle": 406,
+  "current_cycle": 407,
   "previous_cycle": 327,
   "last_run_status": "skipped",
   "last_run_at": "2026-11-27T15:20:00+08:00",
@@ -1116,9 +1116,9 @@
   "merge_note": "merged feat/auto-cycle 远端(58 commit,cycle 22-28主线) + 本地(31 commit,cycle 15-21本会话); history 双方合并按 cycle 去重; 合并策略=merge 远端到本地(用户 2026-11-14 决策)",
   "lock": {
     "held": false,
-    "cycle": 406,
-    "acquired_at": "2026-12-01T00:10:00+08:00",
-    "released_at": "2026-12-01T00:10:00+08:00",
+    "cycle": 407,
+    "acquired_at": "2026-12-01T01:10:00+08:00",
+    "released_at": "2026-12-01T01:10:00+08:00",
     "owner": "auto-cycle"
   },
   "status": "skipped",
@@ -1186,16 +1186,16 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "docs/cycles/risk-ledger.md OBS-3281",
-  "last_cycle_note": "cycle 406: DAILY WRAP (11-30). 14 cycles all SKIPPED (UC-5 await_confirm 73 rounds; R-5203 push-blocked all day). 15 doc/state commits pending, push still blocked (PAT 401). Disk 68%. No source changes.",
-  "last_cycle_at": "2026-12-01T00:10:00+08:00",
+  "last_cycle_note": "cycle 407: SKIPPED (74th same-cause). UC-5 sign-off await_confirm. Push blocked R-5203 (PAT 401); 16 local commits retained unpushed.",
+  "last_cycle_at": "2026-12-01T01:10:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
     "status": "blocked",
     "reason": "github_pat_401_invalid",
     "risk": "R-5203",
-    "pending_count": 15,
-    "pending_head": "a6f4899"
+    "pending_count": 16,
+    "pending_head": "f32aed2"
   },
   "daily_wrap_last": "2026-12-01"
 }
