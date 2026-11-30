@@ -12,3 +12,8 @@
 ## 本轮动作（仅标准守卫）
 - 服务健康探针：`gis-node` / `gis-caddy` 均 active；公网 5175 = HTTP 200 / 2231B。
 - 无源码 / 文档正文改动（截图与临时脚本不纳入版本库，临时脚本已清理）。
+
+## 推送：失败（阻塞告警）
+- 提交 `8c230f5` 本地完成；推送 `feat/auto-cycle` 连续尝试 **3 次全部失败**：GitHub 拒绝 **`Invalid username or token`**（HTTP 401 Bad credentials）。
+- 根因：`~/.dsh/.credentials.yaml → refs.GITHUB_TOKEN`（`ghp_1b…`）对 `https://api.github.com/user` 返回 **401** —— 该 PAT 已失效/被吊销（2026-11-23 由用户提供持久化，7 天后失效）。
+- 处理：按手册 4.5 停止退避重试，记录告警；**R-5202 复发**，需用户提供新有效 PAT 才能恢复推送。本地提交保留，未强推、未自动合并。

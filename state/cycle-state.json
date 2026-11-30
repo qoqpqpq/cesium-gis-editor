@@ -1186,8 +1186,16 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "docs/cycles/risk-ledger.md OBS-3281",
-  "last_cycle_note": "cycle 392: SKIPPED (60th same-cause). No P0/P1, no non-UI candidate; UC-5 sign-off still await_confirm (user reviewing UC-1~UC-4 screenshots delivered this cycle). TD-3301 / R5 / R6 not started. Guards: services active, public 5175=200/2231B. No source changes.",
+  "last_cycle_note": "cycle 392: SKIPPED (60th same-cause). Push FAILED: GitHub PAT invalid (401) - R-5203 open, needs new PAT. Local commit 8c230f5 retained, not pushed. UC-5 sign-off still await_confirm.",
   "last_cycle_at": "2026-11-30 02:26:32+08:00",
   "downgrade_reason": null,
-  "context_compressed": true
+  "context_compressed": true,
+  "push": {
+    "status": "failed",
+    "reason": "github_pat_401_invalid",
+    "attempts": 3,
+    "remote": "feat/auto-cycle",
+    "local_commit": "8c230f5",
+    "risk": "R-5203"
+  }
 }
