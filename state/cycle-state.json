@@ -1186,16 +1186,26 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "docs/cycles/risk-ledger.md OBS-3281",
-  "last_cycle_note": "cycle 445: SKIPPED (111th same-cause). UC-5 sign-off await_confirm. Push blocked R-5203 (PAT 401); 54 local commits retained unpushed.",
+  "last_cycle_note": "cycle 445 + push recovery: 用户提供新 PAT (ghp_F99…, /user=200), R-5203 resolved. git push feat/auto-cycle OK (62e0e39..34bc010), remote=local 34bc010. All pending commits pushed.",
   "last_cycle_at": "2026-12-02T16:10:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "blocked",
-    "reason": "github_pat_401_invalid",
+    "status": "pushed",
+    "reason": "new_pat_ok",
     "risk": "R-5203",
-    "pending_count": 54,
-    "pending_head": "bc189b2"
+    "pending_count": 0,
+    "pending_head": "34bc010",
+    "pushed_at": "2026-12-02T16:20:00+08:00",
+    "last_push": "34bc010"
   },
-  "daily_wrap_last": "2026-12-02"
+  "daily_wrap_last": "2026-12-02",
+  "push_recovery": {
+    "cycle": 445,
+    "at": "2026-12-02T16:20:00+08:00",
+    "new_token_prefix": "ghp_F99",
+    "user": "qoqpqpq",
+    "result": "pushed",
+    "remote_head": "34bc010"
+  }
 }
