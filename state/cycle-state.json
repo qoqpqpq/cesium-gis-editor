@@ -1,7 +1,7 @@
 {
-  "current_cycle": 446,
+  "current_cycle": 447,
   "previous_cycle": 327,
-  "last_run_status": "completed",
+  "last_run_status": "skipped",
   "last_run_at": "2026-11-27T15:20:00+08:00",
   "cycle_started_at": "2026-11-17T08:32:00+08:00",
   "cycle_completed_at": "2026-11-27T15:20:00+08:00",
@@ -1116,12 +1116,12 @@
   "merge_note": "merged feat/auto-cycle 远端(58 commit,cycle 22-28主线) + 本地(31 commit,cycle 15-21本会话); history 双方合并按 cycle 去重; 合并策略=merge 远端到本地(用户 2026-11-14 决策)",
   "lock": {
     "held": false,
-    "cycle": 446,
-    "acquired_at": "2026-12-02T16:59:00+08:00",
-    "released_at": "2026-12-02T16:59:00+08:00",
+    "cycle": 447,
+    "acquired_at": "2026-12-02T17:10:00+08:00",
+    "released_at": "2026-12-02T17:10:00+08:00",
     "owner": "auto-cycle"
   },
-  "status": "completed",
+  "status": "skipped",
   "await_confirm_reason": null,
   "skip_reason": "进度池无可执行自动任务；剩余均人工依赖：公网入站需用户在云控制台放开 5175/80（R-3002 open，已观测 41 轮）。",
   "task": "UR-2 接口收尾：裁剪 useGisPage() 解构 68→45",
@@ -1186,8 +1186,8 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "docs/cycles/risk-ledger.md OBS-3281",
-  "last_cycle_note": "cycle 446: UC-5 实施完成 —— 左侧编辑器换 @uiw/react-codemirror 完整功能控件，右侧删 🔑Key 冗余；build+172/172 回归通过；源码提交 c7a55ef 待推。",
-  "last_cycle_at": "2026-12-02T16:59:00+08:00",
+  "last_cycle_note": "cycle 447: SKIPPED —— 等 UC-5 新版视觉复验（满意/还想改）；推送正常 R-5203 resolved。",
+  "last_cycle_at": "2026-12-02T17:10:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
@@ -1195,9 +1195,7 @@
     "reason": "new_pat_ok",
     "risk": "R-5203",
     "pending_count": 0,
-    "pending_head": "f011c31",
-    "pushed_at": "2026-12-02T17:00:00+08:00",
-    "last_push": "f011c31"
+    "pending_head": "6f71f2a"
   },
   "daily_wrap_last": "2026-12-02",
   "push_recovery": {
@@ -1208,5 +1206,5 @@
     "result": "pushed",
     "remote_head": "34bc010"
   },
-  "last_cycle_type": "uc5-implementation"
+  "last_cycle_type": "await_confirm"
 }
