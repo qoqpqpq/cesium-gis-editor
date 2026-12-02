@@ -5,14 +5,11 @@
 // - 代码与控制台之间可拖拽分割
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { EditorState } from "@codemirror/state";
-import {
-  EditorView,
-  keymap,
-  lineNumbers,
-  highlightActiveLineGutter,
-  drawSelection,
-} from "@codemirror/view";
+// UC-5：用可复用完整功能控件 @uiw/react-codemirror 替换手写 EditorState/EditorView 封装。
+// 该控件开箱即用提供 basicSetup：行号 / 语法高亮 / 自动补全 / 代码折叠 / 括号匹配 /
+// 关闭括号 / 当前行高亮 / 搜索 / 撤销重做(history)，主题沿用项目已有 oneDark。
+import CodeMirror from "@uiw/react-codemirror";
+import { EditorView, keymap } from "@codemirror/view";
 import { javascript } from "@codemirror/lang-javascript";
 import { oneDark } from "@codemirror/theme-one-dark";
 import { executeCesiumCode } from "./sandbox.js";
@@ -233,84 +230,47 @@ export default function CodeEditor({
     onConsoleLog && onConsoleLog(entry);
   };
 
-  // 初始化 CodeMirror（仅挂载时一次）
-  useEffect(() => {
-    if (!editorContainerRef.current) return;
-    // 优先使用 ?code= 分享代码，其次 localStorage，最后默认
-    const initialDoc =
-      readShareCodeFromUrl() || loadStored(STORAGE_KEY, DEFAULT_CODE);
-    const startState = EditorState.create({
-      doc: initialDoc,
-      extensions: [
-        lineNumbers(),
-        highlightActiveLineGutter(),
-        drawSelection(),
-        javascript(),
-        oneDark,
-        keymap.of([
-          {
-            key: "Ctrl-Enter",
-            mac: "Cmd-Enter",
-            preventDefault: true,
-            run: () => {
-              run();
-              return true;
-            },
-          },
-          {
-            // Ctrl+Shift+Z / Ctrl+Y = 重做
-            key: "Ctrl-Shift-z",
-            mac: "Cmd-Shift-z",
-            preventDefault: true,
-            run: () => {
-              try {
-                const e = editorRef?.current;
-                if (e && typeof e.redo === 'function') {
-                  const r = e.redo();
-                  if (r && r.ok) appendLog({ level: 'info', args: [`↪ 已重做：${r.label}`] });
-                }
-              } catch (err) {
-                appendLog({ level: 'error', args: ['重做失败：' + err.message] });
-              }
-              return true;
-            },
-          },
-          {
-            key: "Ctrl-y",
-            preventDefault: true,
-            run: () => {
-              try {
-                const e = editorRef?.current;
-                if (e && typeof e.redo === 'function') {
-                  const r = e.redo();
-                  if (r && r.ok) appendLog({ level: 'info', args: [`↪ 已重做：${r.label}`] });
-                }
-              } catch (err) {
-                appendLog({ level: 'error', args: ['重做失败：' + err.message] });
-              }
-              return true;
-            },
-          },
-        ]),
-        EditorView.updateListener.of((update) => {
-          if (update.docChanged) {
-            const newCode = update.state.doc.toString();
-            setCode(newCode);
-            try { localStorage.setItem(STORAGE_KEY, newCode); } catch (_) {}
-          }
-        }),
-      ],
-    });
-    const view = new EditorView({
-      state: startState,
-      parent: editorContainerRef.current,
-    });
+  // ===== UC-5：受控 CodeMirror 组件 =====
+  // 扩展：Ctrl/⌘+Enter 运行。basicSetup（@uiw 默认开启）自带行号/折叠/自动补全/
+  // 括号匹配/搜索/history 撤销重做，故不再手写 EditorState/EditorView。
+  const editorExtensions = useMemo(() => [
+    javascript({ jsx: true }),
+    keymap.of([
+      {
+        key: "Ctrl-Enter",
+        mac: "Cmd-Enter",
+        preventDefault: true,
+        run: () => {
+          if (runRef.current) runRef.current();
+          return true;
+        },
+      },
+    ]),
+    // 保持重做键（Ctrl+Shift+Z / Ctrl+Y）同时回退实体（与 ⏪ 撤销同链路）
+    keymap.of([
+      {
+        key: "Ctrl-Shift-z",
+        mac: "Cmd-Shift-z",
+        preventDefault: true,
+        run: () => { redoWithEntity(); return true; },
+      },
+      {
+        key: "Ctrl-y",
+        preventDefault: true,
+        run: () => { redoWithEntity(); return true; },
+      },
+    ]),
+  ], []);
+
+  // 受控 value 变更 → 同步 state + localStorage（替代原 updateListener）
+  const handleEditorChange = useCallback((newCode) => {
+    setCode(newCode);
+    try { localStorage.setItem(STORAGE_KEY, newCode); } catch (_) {}
+  }, []);
+
+  // 记录 EditorView 实例（供跳行 / 选区 / 程序化写入 / 右键菜单使用）
+  const handleCreateEditor = useCallback((view) => {
     viewRef.current = view;
-    return () => {
-      view.destroy();
-      viewRef.current = null;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ===== 右键菜单：拦截原生 contextmenu，根据 CM selection 与最后错误提供 3 项 =====
@@ -431,6 +391,22 @@ export default function CodeEditor({
     // 再入一次"撤销前的状态"到栈顶（让 redo 可用——简易实现：再撤销一次能跳到撤销前）
     arr.push(currentDoc);
     if (arr.length > 11) arr.shift();
+  };
+
+  // 重做：回退实体 + 记录日志（供 ↪ 工具栏按钮与 Ctrl+Shift+Z / Ctrl+Y 快捷键复用）
+  const redoWithEntity = () => {
+    try {
+      const e = editorRef?.current;
+      if (e && typeof e.redo === 'function') {
+        const r = e.redo();
+        if (r && r.ok) appendLog({ level: 'info', args: [`↪ 已重做：${r.label}`] });
+        else appendLog({ level: 'info', args: ['↪ 无可重做内容'] });
+      } else {
+        appendLog({ level: 'info', args: ['↪ 无可重做内容'] });
+      }
+    } catch (err) {
+      appendLog({ level: 'error', args: ['重做失败：' + err.message] });
+    }
   };
 
   // 监听 console 日志事件（来自 sandbox / orchestrator）
@@ -691,18 +667,7 @@ export default function CodeEditor({
 
           <button
             className="sandcastle-icon-btn"
-            onClick={() => {
-              try {
-                const e = editorRef?.current;
-                if (e && typeof e.redo === 'function') {
-                  const r = e.redo();
-                  if (r && r.ok) appendLog({ level: 'info', args: [`↪ 已重做：${r.label}`] });
-                  else appendLog({ level: 'info', args: ['↪ 无可重做内容'] });
-                }
-              } catch (err) {
-                appendLog({ level: 'error', args: ['重做失败：' + err.message] });
-              }
-            }}
+            onClick={redoWithEntity}
             title="重做（Ctrl+Shift+Z / Ctrl+Y）"
           >
             ↪ 重做
@@ -733,10 +698,19 @@ export default function CodeEditor({
         </div>
       </div>
 
-      {/* ===== CodeMirror 容器 ===== */}
+      {/* ===== CodeMirror 容器（UC-5：可复用完整功能控件）===== */}
       <div className="code-pane" style={{ flex: `${split} 0 0` }}>
         <div className="code-editor">
-          <div ref={editorContainerRef} className="cm-host" />
+          <div ref={editorContainerRef} className="cm-host">
+            <CodeMirror
+              value={code}
+              height="100%"
+              theme={oneDark}
+              extensions={editorExtensions}
+              onChange={handleEditorChange}
+              onCreateEditor={handleCreateEditor}
+            />
+          </div>
         </div>
       </div>
 

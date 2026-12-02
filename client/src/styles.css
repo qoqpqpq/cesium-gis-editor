@@ -3456,6 +3456,11 @@ textarea.input {
   min-height: 0;
   overflow: hidden;
 }
+/* UC-5：@uiw/react-codemirror 在 .cm-editor 外包一层 .cm-theme，需让整链撑满高度 */
+.cm-host .cm-theme {
+  height: 100%;
+  width: 100%;
+}
 .cm-host .cm-editor {
   height: 100%;
   width: 100%;

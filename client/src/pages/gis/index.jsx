@@ -214,7 +214,6 @@ export default function GIS() {
               aiPlatforms={aiPlatforms}
               currentPlatform={aiCurrentPlatform}
               onChangePlatform={setAiCurrentPlatform}
-              onOpenKeySettings={() => setKeySettingsOpen(true)}
               onCollapse={() => setRightCollapsed(true)}
             />
           </>
