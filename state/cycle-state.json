@@ -1192,10 +1192,12 @@
   "context_compressed": true,
   "push": {
     "status": "pushed",
-    "reason": "new_pat_ok",
+    "reason": "retry_recovered",
     "risk": "R-5203",
     "pending_count": 0,
-    "pending_head": "270a13b"
+    "pending_head": "5503289",
+    "pushed_at": "2026-12-03T15:20:00+08:00",
+    "network_blip": "github.com 瞬时抖动(128→重试1成功)"
   },
   "daily_wrap_last": "2026-12-02",
   "push_recovery": {
