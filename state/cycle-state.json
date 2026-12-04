@@ -1,5 +1,5 @@
 {
-  "current_cycle": 477,
+  "current_cycle": 478,
   "previous_cycle": 327,
   "last_run_status": "completed",
   "last_run_at": "2026-11-27T15:20:00+08:00",
@@ -1116,9 +1116,9 @@
   "merge_note": "merged feat/auto-cycle 远端(58 commit,cycle 22-28主线) + 本地(31 commit,cycle 15-21本会话); history 双方合并按 cycle 去重; 合并策略=merge 远端到本地(用户 2026-11-14 决策)",
   "lock": {
     "held": false,
-    "cycle": 477,
+    "cycle": 478,
     "acquired_at": "2026-12-04T09:45:00+08:00",
-    "released_at": "2026-12-04T09:50:00+08:00",
+    "released_at": "2026-12-04T09:58:00+08:00",
     "owner": "auto-cycle"
   },
   "status": "completed",
@@ -1186,8 +1186,8 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "docs/cycles/risk-ledger.md OBS-3281",
-  "last_cycle_note": "cycle 477: COMPLETED —— 用户批准「每日自动 reload」；新增 gis-caddy-reload.service+.timer(每日03:00) 防 R-5204 复发；验证 timer active + 手动触发 exit=0 + 严格TLS 200。",
-  "last_cycle_at": "2026-12-04T09:50:00+08:00",
+  "last_cycle_note": "cycle 478: COMPLETED —— 编辑器精简 basicSetup（移除自动补全/折叠/搜索/括号匹配/关闭括号/活动行高）；build 0 + 回归172/172 + 无头 foldGutter/autocomplete 缺失。",
+  "last_cycle_at": "2026-12-04T09:58:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
@@ -1195,7 +1195,7 @@
     "reason": "new_pat_ok",
     "risk": "R-5203",
     "pending_count": 0,
-    "pending_head": "05eef65"
+    "pending_head": "3a5e3af"
   },
   "daily_wrap_last": "2026-12-02",
   "push_recovery": {
@@ -1206,7 +1206,7 @@
     "result": "pushed",
     "remote_head": "34bc010"
   },
-  "last_cycle_type": "deploy-guard",
+  "last_cycle_type": "feature",
   "daily_wrap": {
     "date": "2026-12-02",
     "cycles": "446-453",

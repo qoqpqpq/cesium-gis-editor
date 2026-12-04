@@ -6,10 +6,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 // UC-5：用可复用完整功能控件 @uiw/react-codemirror 替换手写 EditorState/EditorView 封装。
-// 该控件开箱即用提供 basicSetup：行号 / 语法高亮 / 自动补全 / 代码折叠 / 括号匹配 /
-// 关闭括号 / 当前行高亮 / 搜索 / 撤销重做(history)，主题沿用项目已有 oneDark。
+// 主题沿用项目已有 oneDark。@uiw basicSetup 默认全开（自动补全/折叠/搜索/括号匹配/关闭括号/
+// 活动行高），经用户反馈多数无实际意义，故 basicSetup={false} 并手选子集（行号/高亮/撤销重做/选区/缩进）。
 import CodeMirror from "@uiw/react-codemirror";
-import { EditorView, keymap } from "@codemirror/view";
+import { EditorView, keymap, lineNumbers, drawSelection, dropCursor, rectangularSelection, crosshairCursor, highlightActiveLineGutter, highlightSpecialChars } from "@codemirror/view";
+import { EditorState } from "@codemirror/state";
+import { syntaxHighlighting, defaultHighlightStyle, indentOnInput, indentUnit } from "@codemirror/language";
+import { history, defaultKeymap, historyKeymap, indentWithTab } from "@codemirror/commands";
+import { highlightSelectionMatches } from "@codemirror/search";
 import { javascript } from "@codemirror/lang-javascript";
 import { oneDark } from "@codemirror/theme-one-dark";
 import { executeCesiumCode } from "./sandbox.js";
@@ -235,6 +239,21 @@ export default function CodeEditor({
   // 括号匹配/搜索/history 撤销重做，故不再手写 EditorState/EditorView。
   const editorExtensions = useMemo(() => [
     javascript({ jsx: true }),
+    // 精简 basicSetup 子集：保留 行号/语法高亮/撤销重做/选区/缩进；移除 自动补全/折叠/搜索/括号匹配/关闭括号/活动行高
+    lineNumbers(),
+    highlightActiveLineGutter(),
+    highlightSpecialChars(),
+    history(),
+    drawSelection(),
+    dropCursor(),
+    EditorState.allowMultipleSelections.of(true),
+    indentOnInput(),
+    indentUnit.of("  "),
+    syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
+    rectangularSelection(),
+    crosshairCursor(),
+    highlightSelectionMatches(),
+    keymap.of([...defaultKeymap, ...historyKeymap, indentWithTab]),
     keymap.of([
       {
         key: "Ctrl-Enter",
@@ -706,6 +725,7 @@ export default function CodeEditor({
               value={code}
               height="100%"
               theme={oneDark}
+              basicSetup={false}
               extensions={editorExtensions}
               onChange={handleEditorChange}
               onCreateEditor={handleCreateEditor}
