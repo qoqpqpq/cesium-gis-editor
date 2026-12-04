@@ -612,9 +612,9 @@ export default function CodeEditor({
 
   return (
     <div className="code-dock" ref={splitContainerRef}>
-      {/* ===== 顶部工具栏 ===== */}
-      <div className="code-dock-toolbar">
-        <div className="toolbar-left">
+      {/* ===== 顶部工具栏（UC-5：统一 Card，内部分组簇）===== */}
+      <div className="code-dock-toolbar code-tool-card">
+        <div className="tool-cluster tool-cluster-run">
           <button
             className="sandcastle-run-btn"
             onClick={run}
@@ -625,9 +625,23 @@ export default function CodeEditor({
             <span className="run-label">Run</span>
             <span className="run-kbd">Ctrl ↵</span>
           </button>
+        </div>
 
-          <div className="toolbar-divider" />
-
+        <div className="tool-cluster">
+          <button
+            className="sandcastle-icon-btn"
+            onClick={undoHistory}
+            title="撤销到上一版代码（AI 覆盖前 / 加载示例前的状态），同时撤回最后一次 entity"
+            disabled={historyRef.current.length === 0}
+          >
+            ⏪ 撤销
+          </button>
+          <button className="sandcastle-icon-btn" onClick={redoWithEntity} title="重做（Ctrl+Shift+Z / Ctrl+Y）">
+            ↪ 重做
+          </button>
+          <button className="sandcastle-icon-btn" onClick={clearCode} title="清空代码 + 移除地球上所有实体">
+            🗑️ 清空
+          </button>
           <select
             className="sandcastle-select"
             aria-label="加载示例代码"
@@ -644,13 +658,25 @@ export default function CodeEditor({
               <option key={ex.id} value={ex.id}>{ex.title}</option>
             ))}
           </select>
+        </div>
 
-          <button className="sandcastle-icon-btn" onClick={clearCode} title="清空代码 + 移除地球上所有实体">
-            🗑️
+        <div className="tool-cluster">
+          <button
+            className="sandcastle-icon-btn"
+            onClick={() => window.dispatchEvent(new CustomEvent("gis-reset-scene"))}
+            title="重置 Cesium 场景（清除所有 imagery，恢复默认视角）"
+          >
+            🔄 重置
           </button>
+          <button className="sandcastle-icon-btn" onClick={handleScreenshot} title="导出当前 Cesium 视图为 PNG（带时间戳水印）">
+            📸 截图
+          </button>
+          <button className="sandcastle-icon-btn" onClick={handleShareCode} title="把当前代码打包成可分享 URL（Sandcastle 风格 ?code= 链接）">
+            🔗 分享
+          </button>
+        </div>
 
-          <div className="toolbar-divider" />
-
+        <div className="tool-cluster">
           <button
             className="sandcastle-ai-btn"
             onClick={handleAskAI}
@@ -658,50 +684,9 @@ export default function CodeEditor({
           >
             🤖 Ask AI
           </button>
-
-          <button
-            className="sandcastle-icon-btn"
-            onClick={() => window.dispatchEvent(new CustomEvent("gis-reset-scene"))}
-            title="重置 Cesium 场景（清除所有 imagery，恢复默认视角）"
-          >
-            🔄
-          </button>
-
-          <button
-            className="sandcastle-icon-btn"
-            onClick={handleScreenshot}
-            title="导出当前 Cesium 视图为 PNG（带时间戳水印）"
-          >
-            📸 截图
-          </button>
-
-          <button
-            className="sandcastle-icon-btn"
-            onClick={undoHistory}
-            title="撤销到上一版代码（AI 覆盖前 / 加载示例前的状态），同时撤回最后一次 entity"
-            disabled={historyRef.current.length === 0}
-          >
-            ⏪ 撤销
-          </button>
-
-          <button
-            className="sandcastle-icon-btn"
-            onClick={redoWithEntity}
-            title="重做（Ctrl+Shift+Z / Ctrl+Y）"
-          >
-            ↪ 重做
-          </button>
-
-          <button
-            className="sandcastle-icon-btn"
-            onClick={handleShareCode}
-            title="把当前代码打包成可分享 URL（Sandcastle 风格 ?code= 链接）"
-          >
-            🔗 分享
-          </button>
         </div>
 
-        <div className="toolbar-right">
+        <div className="tool-cluster tool-cluster-right">
           <div className="console-stats">
             {logs.length > 0 && (
               <span className="stat-badge stat-info" title="总日志数">📝 {logs.length}</span>
@@ -710,7 +695,7 @@ export default function CodeEditor({
               <span className="stat-badge stat-err" title="错误数">❌ {errorCount}</span>
             )}
           </div>
-          <button className="sandcastle-icon-btn" onClick={clearOutput} title="清空控制台">🧹 清空</button>
+          <button className="sandcastle-icon-btn" onClick={clearOutput} title="清空控制台">🧹 清控制台</button>
           {onCollapse && (
             <button className="sandcastle-icon-btn collapse-btn" onClick={onCollapse} aria-label="折叠代码编辑面板" title="折叠面板">{"<<"}</button>
           )}

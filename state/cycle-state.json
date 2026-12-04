@@ -1,7 +1,7 @@
 {
-  "current_cycle": 496,
+  "current_cycle": 497,
   "previous_cycle": 327,
-  "last_run_status": "skipped",
+  "last_run_status": "completed",
   "last_run_at": "2026-11-27T15:20:00+08:00",
   "cycle_started_at": "2026-11-17T08:32:00+08:00",
   "cycle_completed_at": "2026-11-27T15:20:00+08:00",
@@ -1116,12 +1116,12 @@
   "merge_note": "merged feat/auto-cycle 远端(58 commit,cycle 22-28主线) + 本地(31 commit,cycle 15-21本会话); history 双方合并按 cycle 去重; 合并策略=merge 远端到本地(用户 2026-11-14 决策)",
   "lock": {
     "held": false,
-    "cycle": 496,
-    "acquired_at": "2026-12-04T15:12:00+08:00",
-    "released_at": "2026-12-04T15:12:00+08:00",
+    "cycle": 497,
+    "acquired_at": "2026-12-04T15:55:00+08:00",
+    "released_at": "2026-12-04T16:06:00+08:00",
     "owner": "auto-cycle"
   },
-  "status": "skipped",
+  "status": "completed",
   "await_confirm_reason": null,
   "skip_reason": "进度池无可执行自动任务；剩余均人工依赖：公网入站需用户在云控制台放开 5175/80（R-3002 open，已观测 41 轮）。",
   "task": "UR-2 接口收尾：裁剪 useGisPage() 解构 68→45",
@@ -1186,8 +1186,8 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "docs/cycles/risk-ledger.md OBS-3281",
-  "last_cycle_note": "cycle 496: SKIPPED —— await_confirm 持续，等编辑器精简(478)验收。",
-  "last_cycle_at": "2026-12-04T15:12:00+08:00",
+  "last_cycle_note": "cycle 497: COMPLETED —— 编辑器工具栏统一 Card（5 分组簇）；build 0 + 回归172/172 + css-var守卫9/9 + 无头 card/5簇无错。",
+  "last_cycle_at": "2026-12-04T16:06:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
@@ -1195,7 +1195,7 @@
     "reason": "new_pat_ok",
     "risk": "R-5203",
     "pending_count": 0,
-    "pending_head": "65c4ed2"
+    "pending_head": "be598d5"
   },
   "daily_wrap_last": "2026-12-02",
   "push_recovery": {
@@ -1206,7 +1206,7 @@
     "result": "pushed",
     "remote_head": "34bc010"
   },
-  "last_cycle_type": "await_confirm",
+  "last_cycle_type": "feature",
   "daily_wrap": {
     "date": "2026-12-02",
     "cycles": "446-453",

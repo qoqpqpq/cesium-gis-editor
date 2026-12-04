@@ -3155,6 +3155,29 @@ textarea.input {
   background: var(--surface-dark-8);
   margin: 0 var(--space-2px);
 }
+/* UC-5：统一 Card 工具栏 —— 分组簇（按钮按语义聚合成 pill 组，整条工具栏呈一个卡片） */
+.code-dock-toolbar.code-tool-card {
+  justify-content: flex-start;
+  gap: var(--gap-6px);
+}
+.tool-cluster {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2px);
+  padding: var(--space-2px) var(--space-6px);
+  background: var(--white-04);
+  border: 1px solid var(--surface-dark-8);
+  border-radius: var(--radius-10);
+}
+.tool-cluster-run {
+  background: transparent;
+  border-color: transparent;
+  padding-left: 0;
+}
+.tool-cluster-right {
+  margin-left: auto;
+}
+
 
 /* 醒目的 Run 按钮（Sandcastle 绿色风格） */
 .sandcastle-run-btn {
