@@ -1,5 +1,5 @@
 {
-  "current_cycle": 562,
+  "current_cycle": 563,
   "previous_cycle": 327,
   "last_run_status": "skipped",
   "last_run_at": "2026-11-27T15:20:00+08:00",
@@ -1116,9 +1116,9 @@
   "merge_note": "merged feat/auto-cycle 远端(58 commit,cycle 22-28主线) + 本地(31 commit,cycle 15-21本会话); history 双方合并按 cycle 去重; 合并策略=merge 远端到本地(用户 2026-11-14 决策)",
   "lock": {
     "held": false,
-    "cycle": 562,
-    "acquired_at": "2026-12-07T08:12:00+08:00",
-    "released_at": "2026-12-07T08:12:00+08:00",
+    "cycle": 563,
+    "acquired_at": "2026-12-07T09:12:00+08:00",
+    "released_at": "2026-12-07T09:12:00+08:00",
     "owner": "auto-cycle"
   },
   "status": "skipped",
@@ -1186,17 +1186,16 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "docs/cycles/risk-ledger.md OBS-3281",
-  "last_cycle_note": "cycle 562: SKIPPED —— await_confirm 持续（编辑器 Card 验收 + AI 对话框拍板）。",
-  "last_cycle_at": "2026-12-07T08:12:00+08:00",
+  "last_cycle_note": "cycle 563: SKIPPED —— await_confirm 持续；已补推 cycle 562 遗留（a7f7799..eebb61e）。",
+  "last_cycle_at": "2026-12-07T09:12:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pending",
-    "reason": "github_git_endpoint_intermittent_128",
+    "status": "pushed",
+    "reason": "new_pat_ok",
     "risk": "R-5203",
-    "pending_count": 1,
-    "pending_head": "857d3ee",
-    "note": "cycle 562 审计已提交未推送；重试2次均超时/认证失败；github.com git 端点抖动。下轮优先补推。"
+    "pending_count": 0,
+    "pending_head": "eebb61e"
   },
   "daily_wrap_last": "2026-12-02",
   "push_recovery": {
