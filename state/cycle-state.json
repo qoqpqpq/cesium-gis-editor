@@ -1186,16 +1186,16 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "docs/cycles/risk-ledger.md OBS-3281",
-  "last_cycle_note": "cycle 603: SKIPPED，但推送 128×3 耗尽 → pending，补推中。",
+  "last_cycle_note": "cycle 603: SKIPPED；推送 128×3 后补推成功（R-5203 复发并恢复），状态已校正为 pushed。",
   "last_cycle_at": "2026-12-08T23:12:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pending",
-    "reason": "R-5203",
+    "status": "pushed",
+    "reason": "R-5203_recovered",
     "risk": "R-5203",
     "pending_count": 1,
-    "pending_head": "00c7677"
+    "pending_head": "c2b143e"
   },
   "daily_wrap_last": "2026-12-02",
   "push_recovery": {
