@@ -1,5 +1,5 @@
 {
-  "current_cycle": 589,
+  "current_cycle": 590,
   "previous_cycle": 327,
   "last_run_status": "skipped",
   "last_run_at": "2026-11-27T15:20:00+08:00",
@@ -1116,9 +1116,9 @@
   "merge_note": "merged feat/auto-cycle 远端(58 commit,cycle 22-28主线) + 本地(31 commit,cycle 15-21本会话); history 双方合并按 cycle 去重; 合并策略=merge 远端到本地(用户 2026-11-14 决策)",
   "lock": {
     "held": false,
-    "cycle": 589,
-    "acquired_at": "2026-12-08T11:12:00+08:00",
-    "released_at": "2026-12-08T11:12:00+08:00",
+    "cycle": 590,
+    "acquired_at": "2026-12-08T12:12:00+08:00",
+    "released_at": "2026-12-08T12:12:00+08:00",
     "owner": "auto-cycle"
   },
   "status": "skipped",
@@ -1186,8 +1186,8 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "docs/cycles/risk-ledger.md OBS-3281",
-  "last_cycle_note": "cycle 589: SKIPPED —— await_confirm 持续（编辑器 Card 验收 + AI 对话框拍板）。",
-  "last_cycle_at": "2026-12-08T11:12:00+08:00",
+  "last_cycle_note": "cycle 590: SKIPPED —— await_confirm 持续（编辑器 Card 验收 + AI 对话框拍板）。",
+  "last_cycle_at": "2026-12-08T12:12:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
@@ -1195,7 +1195,7 @@
     "reason": "new_pat_ok",
     "risk": "R-5203",
     "pending_count": 0,
-    "pending_head": "d8625d2"
+    "pending_head": "faa0d82"
   },
   "daily_wrap_last": "2026-12-02",
   "push_recovery": {
