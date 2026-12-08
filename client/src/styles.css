@@ -3155,27 +3155,71 @@ textarea.input {
   background: var(--surface-dark-8);
   margin: 0 var(--space-2px);
 }
-/* UC-5：统一 Card 工具栏 —— 分组簇（按钮按语义聚合成 pill 组，整条工具栏呈一个卡片） */
+/* ===== UC-5：统一 Card 工具栏 =====
+   结构收敛为两层，消除 5 个 pill 簇自由换行带来的高度不齐：
+   主行 = 4 个主操作（左：示例 / 重置；右：Ask AI / 运行）
+   次级操作行 = 编辑/导出/控制台（等宽幽灵按钮 + 细分隔符分组 + tooltip） */
 .code-dock-toolbar.code-tool-card {
+  flex-direction: column;
+  align-items: stretch;
   justify-content: flex-start;
-  gap: var(--gap-6px);
+  flex-wrap: nowrap;
+  row-gap: var(--gap-5px);
+  padding: var(--space-5px) var(--space-10px) var(--space-6px);
 }
-.tool-cluster {
+.tool-row-main {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-6px);
+  flex-wrap: wrap;
+  row-gap: var(--gap-4px);
+}
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-4px);
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+.tool-group-right {
+  margin-left: auto;
+}
+.tool-row-rail {
   display: flex;
   align-items: center;
   gap: var(--gap-2px);
-  padding: var(--space-2px) var(--space-6px);
-  background: var(--white-04);
-  border: 1px solid var(--surface-dark-8);
-  border-radius: var(--radius-10);
+  padding-top: var(--space-5px);
+  border-top: 1px solid var(--surface-dark-8);
+  flex-wrap: wrap;
+  row-gap: var(--gap-2px);
 }
-.tool-cluster-run {
+.tool-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--surface-dark-8);
+  flex-shrink: 0;
+}
+/* 次级操作行：等宽幽灵按钮，统一视觉重量 */
+.tool-btn {
+  padding: var(--space-2px) var(--space-5px);
   background: transparent;
-  border-color: transparent;
-  padding-left: 0;
+  color: var(--text-soft);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+  cursor: pointer;
+  transition: all var(--duration) var(--ease);
+  flex-shrink: 0;
 }
-.tool-cluster-right {
-  margin-left: auto;
+.tool-btn:hover:not(:disabled) {
+  background: var(--white-06);
+  color: var(--text);
+  border-color: var(--surface-dark-8);
+}
+.tool-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 
