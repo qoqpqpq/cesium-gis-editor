@@ -1,5 +1,5 @@
 {
-  "current_cycle": 601,
+  "current_cycle": 602,
   "previous_cycle": 327,
   "last_run_status": "skipped",
   "last_run_at": "2026-11-27T15:20:00+08:00",
@@ -1116,9 +1116,9 @@
   "merge_note": "merged feat/auto-cycle 远端(58 commit,cycle 22-28主线) + 本地(31 commit,cycle 15-21本会话); history 双方合并按 cycle 去重; 合并策略=merge 远端到本地(用户 2026-11-14 决策)",
   "lock": {
     "held": false,
-    "cycle": 601,
-    "acquired_at": "2026-12-08T21:12:00+08:00",
-    "released_at": "2026-12-08T21:12:00+08:00",
+    "cycle": 602,
+    "acquired_at": "2026-12-08T22:12:00+08:00",
+    "released_at": "2026-12-08T22:12:00+08:00",
     "owner": "auto-cycle"
   },
   "status": "skipped",
@@ -1186,16 +1186,16 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "docs/cycles/risk-ledger.md OBS-3281",
-  "last_cycle_note": "cycle 601: SKIPPED；推送 128×3 后补推成功（R-5203 复发并恢复），状态已校正为 pushed。",
-  "last_cycle_at": "2026-12-08T21:12:00+08:00",
+  "last_cycle_note": "cycle 602: SKIPPED —— await_confirm 连续第6轮。",
+  "last_cycle_at": "2026-12-08T22:12:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
     "status": "pushed",
-    "reason": "R-5203_recovered",
+    "reason": "new_pat_ok",
     "risk": "R-5203",
-    "pending_count": 1,
-    "pending_head": "a960a37"
+    "pending_count": 0,
+    "pending_head": "cb79341"
   },
   "daily_wrap_last": "2026-12-02",
   "push_recovery": {
