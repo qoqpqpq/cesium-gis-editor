@@ -445,6 +445,8 @@ export default function CodeEditor({
     }
   }, [logs]);
 
+  // 示例加载：工具栏入口已按用户反馈移除（cycle-596）；
+  // 保留本函数与 EXAMPLES/verification 链路，供后续重新接入口使用。
   function loadExample(id) {
     const ex = EXAMPLES.find((e) => e.id === id);
     if (ex && viewRef.current) {
@@ -614,33 +616,8 @@ export default function CodeEditor({
     <div className="code-dock" ref={splitContainerRef}>
       {/* ===== 顶部工具栏（UC-5：统一 Card = 主行 4 个主操作 + 次级图标栏）===== */}
       <div className="code-dock-toolbar code-tool-card">
-        {/* 主行：左＝低频设置项，右＝主操作（Ask AI / 运行） */}
+        {/* 主行：只留 2 个主操作（Ask AI / 运行），高度对齐 */}
         <div className="tool-row-main">
-          <div className="tool-group" role="group" aria-label="代码与场景设置">
-            <select
-              className="sandcastle-select"
-              aria-label="加载示例代码"
-              title="加载示例代码"
-              onChange={(e) => {
-                if (e.target.value) {
-                  loadExample(e.target.value);
-                  e.target.value = "";
-                }
-              }}
-            >
-              <option value="">示例</option>
-              {EXAMPLES.map((ex) => (
-                <option key={ex.id} value={ex.id}>{ex.title}</option>
-              ))}
-            </select>
-            <button
-              className="tool-btn"
-              onClick={() => window.dispatchEvent(new CustomEvent("gis-reset-scene"))}
-              title="重置 Cesium 场景（清除所有 imagery，恢复默认视角）"
-            >
-              重置
-            </button>
-          </div>
           <div className="tool-group tool-group-right" role="group" aria-label="AI 与运行">
             <button
               className="sandcastle-ai-btn"
@@ -655,7 +632,7 @@ export default function CodeEditor({
               disabled={running}
               title="Ctrl/⌘ + Enter 运行代码"
             >
-              <span className="run-icon">{running ? "⏳" : "▶"}</span>
+              <span className="run-icon">{running ? "…" : "▶"}</span>
               <span className="run-label">运行</span>
               <span className="run-kbd">Ctrl ↵</span>
             </button>
@@ -682,7 +659,14 @@ export default function CodeEditor({
             </button>
           </div>
           <span className="tool-sep" aria-hidden="true" />
-          <div className="tool-group" role="group" aria-label="导出与分享">
+          <div className="tool-group" role="group" aria-label="场景与导出">
+            <button
+              className="tool-btn"
+              onClick={() => window.dispatchEvent(new CustomEvent("gis-reset-scene"))}
+              title="重置 Cesium 场景（清除所有 imagery，恢复默认视角）"
+            >
+              重置
+            </button>
             <button className="tool-btn" onClick={handleScreenshot} aria-label="导出截图" title="导出当前 Cesium 视图为 PNG（带时间戳水印）">
               截图
             </button>

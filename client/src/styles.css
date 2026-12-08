@@ -2576,14 +2576,14 @@ textarea.input {
   color: var(--level-error-fg);
 }
 
-/* 编辑器 → AI 按钮 */
+/* 编辑器 → AI 按钮（与 .sandcastle-run-btn 同 padding/字号/1px 边框，主行高度对齐） */
 .sandcastle-ai-btn {
   background: var(--grad-brand);
   color: var(--on-accent-fg);
-  border: none;
-  padding: var(--space-1) var(--space-3);
+  border: 1px solid transparent;
+  padding: var(--space-5px) var(--space-3);
   border-radius: var(--radius-sm);
-  font-size: var(--fs-md);
+  font-size: var(--fs-base);
   font-weight: var(--fw-semibold);
   cursor: pointer;
   transition: all var(--duration) var(--ease);
