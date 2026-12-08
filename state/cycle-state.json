@@ -1191,11 +1191,12 @@
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pushed",
-    "reason": "new_pat_ok",
+    "status": "pending",
+    "reason": "github_git_endpoint_intermittent_128",
     "risk": "R-5203",
-    "pending_count": 0,
-    "pending_head": "2a0e906"
+    "pending_count": 1,
+    "pending_head": "24ed791",
+    "note": "cycle 587 审计已提交未推送；重试2次均认证/超时失败；github.com git 端点抖动。下轮优先补推。"
   },
   "daily_wrap_last": "2026-12-02",
   "push_recovery": {
