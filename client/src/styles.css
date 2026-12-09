@@ -1994,7 +1994,10 @@ textarea.input {
   color: var(--text-soft);
 }
 .ai-welcome-icon {
+  display: inline-flex;
+  align-items: center;
   font-size: var(--fs-6xl);
+  color: var(--accent);
   margin-bottom: var(--gap-6px);
 }
 
