@@ -1263,16 +1263,16 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "cycle 632: SKIPPED（await_confirm 第17轮）。守卫全绿（双服务/5175=200/3001=200/证书至 Dec 13/03:00 reload 例行）。无源码改动。",
+  "last_cycle_note": "cycle 632: SKIPPED（await_confirm 第17轮）+ 证书已续期（Dec 9 16:45 GMT→Dec 16 08:45 GMT，03:00 reload 拾取成功）。推送 3×128 待补推（pending_head=a3b11a4）。",
   "last_cycle_at": "2026-12-10T03:10:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pushed",
-    "reason": "cycle-619 用户拍板删除类提交 + SVG 修复，一次成功",
+    "status": "pending",
+    "reason": "cycle-632 推送失败：首次 Authentication failed(128)+重试1 Operation too slow(128)+重试2 Authentication failed(128)，R-5203 抖动耗尽",
     "risk": "R-5203",
-    "pending_count": 0,
-    "pending_head": "947d48f"
+    "pending_count": 1,
+    "pending_head": "a3b11a4"
   },
   "daily_wrap_last": "2026-12-09",
   "push_recovery": {
