@@ -14,7 +14,25 @@ function Header() {
   return (
     <header className="site-header">
       <div className="brand">
-        <div className="brand-logo">🌍</div>
+        <div className="brand-logo" aria-hidden="true">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="rgba(255,255,255,.95)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4" ry="9" />
+            <path d="M3.6 8.4h16.8" />
+            <path d="M3.6 12h16.8" />
+            <path d="M3.6 15.6h16.8" />
+          </svg>
+        </div>
         <div className="brand-text">
           <div className="brand-title">Cesium GIS Editor</div>
           <div className="brand-subtitle">三维地球可视化 · 代码沙箱 · AI 助手</div>
