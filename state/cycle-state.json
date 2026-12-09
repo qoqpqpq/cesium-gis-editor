@@ -1,8 +1,8 @@
 {
-  "current_cycle": 619,
+  "current_cycle": 620,
   "previous_cycle": 327,
-  "last_run_status": "done",
-  "last_run_at": "2026-12-09T14:57:00+08:00",
+  "last_run_status": "skipped",
+  "last_run_at": "2026-12-09T15:10:00+08:00",
   "cycle_started_at": "2026-11-17T08:32:00+08:00",
   "cycle_completed_at": "2026-11-27T15:20:00+08:00",
   "current_round": 2,
@@ -1113,6 +1113,12 @@
       "status": "done",
       "summary": "AI 面板清理：删 NlQueryBar(解析/AI建议/→代码/报告导出)+欢迎区3 chips+更多建议+5 孤儿模块；门禁簇 16→15；欢迎区 🌐→SVG。172/172 全绿，推送 947d48f",
       "ts": "2026-12-09T14:57:00+08:00"
+    },
+    {
+      "cycle": 620,
+      "status": "skipped",
+      "summary": "await_confirm：UC-5+AI 面板清理未验收；无 P0/P1，UR-1(P2) 暂不启动以免干扰验收；守卫全绿",
+      "ts": "2026-12-09T15:10:00+08:00"
     }
   ],
   "rounds_completed": 0,
@@ -1127,9 +1133,9 @@
     "released_at": "2026-12-09T14:12:00+08:00",
     "owner": "auto-cycle"
   },
-  "status": "delivered",
-  "await_confirm_reason": null,
-  "skip_reason": null,
+  "status": "await_confirm",
+  "await_confirm_reason": "等用户对 AI 面板清理（cycle 619）与 UC-5 工具栏紧凑版给出验收结论",
+  "skip_reason": "UC-5 工具栏紧凑版 + cycle 619 AI 面板清理均未验收；进度池顶部仅 UI-REFACTOR(P2)，无 P0/P1；TD-3301/R5/R6 搁置（叠加变更会干扰视觉验收）。仅跑守卫。",
   "task": "UR-2 接口收尾：裁剪 useGisPage() 解构 68→45",
   "decision_queue": null,
   "decision_recorded_at": "2026-11-17T13:20:00+08:00",
@@ -1156,7 +1162,7 @@
     "ingress_resolved_at": "2026-11-27T14:44:00+08:00",
     "ingress_evidence": "https://129.204.202.173:5175/ -> HTTP 200 2231B (3/3)"
   },
-  "consecutive_skips": 0,
+  "consecutive_skips": 5,
   "user_decisions": {
     "recorded_at": "2026-11-27T11:05:00+08:00",
     "ingress_allow": {
@@ -1185,8 +1191,8 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "cycle 619: 用户拍板删除 AI 面板自然语言栏+报告导出+欢迎区示例 chips（含 5 个孤儿模块）；欢迎区 🌐→内联 SVG。门禁 172/172+9/9+7/7+20/20，推送 947d48f。",
-  "last_cycle_at": "2026-12-09T14:57:00+08:00",
+  "last_cycle_note": "cycle 620: SKIPPED（await_confirm 第5轮）。守卫全绿：双服务 active、环回/公网 5175=200/2231B、3001=200、证书至 Dec 13 00:35 GMT。无源码改动。",
+  "last_cycle_at": "2026-12-09T15:10:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
@@ -1205,7 +1211,7 @@
     "result": "pushed",
     "remote_head": "34bc010"
   },
-  "last_cycle_type": "user_directed",
+  "last_cycle_type": "await_confirm",
   "daily_wrap": {
     "date": "2026-12-02",
     "cycles": "446-453",
