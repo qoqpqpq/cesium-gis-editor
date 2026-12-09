@@ -1,8 +1,8 @@
 {
-  "current_cycle": 618,
+  "current_cycle": 619,
   "previous_cycle": 327,
-  "last_run_status": "skipped",
-  "last_run_at": "2026-11-27T15:20:00+08:00",
+  "last_run_status": "done",
+  "last_run_at": "2026-12-09T14:57:00+08:00",
   "cycle_started_at": "2026-11-17T08:32:00+08:00",
   "cycle_completed_at": "2026-11-27T15:20:00+08:00",
   "current_round": 2,
@@ -1107,6 +1107,12 @@
       "status": "skipped",
       "summary": "TD-5501 剩余3项均需用户决策;metadata sync=TDD待实现非改名;诚实跳过",
       "ts": "2026-11-16T12:14:00+08:00"
+    },
+    {
+      "cycle": 619,
+      "status": "done",
+      "summary": "AI 面板清理：删 NlQueryBar(解析/AI建议/→代码/报告导出)+欢迎区3 chips+更多建议+5 孤儿模块；门禁簇 16→15；欢迎区 🌐→SVG。172/172 全绿，推送 947d48f",
+      "ts": "2026-12-09T14:57:00+08:00"
     }
   ],
   "rounds_completed": 0,
@@ -1121,30 +1127,21 @@
     "released_at": "2026-12-09T14:12:00+08:00",
     "owner": "auto-cycle"
   },
-  "status": "skipped",
+  "status": "delivered",
   "await_confirm_reason": null,
-  "skip_reason": "进度池无可执行自动任务；剩余均人工依赖：公网入站需用户在云控制台放开 5175/80（R-3002 open，已观测 41 轮）。",
+  "skip_reason": null,
   "task": "UR-2 接口收尾：裁剪 useGisPage() 解构 68→45",
-  "decision_queue": [
-    "smoke-test-cycle77",
-    "useGisPage-split",
-    "ur3-shadow-sm-md-lg-unequal",
-    "ur3-semantic-scale",
-    "ur3-color-alpha-merge",
-    "ur3-shorthand-composite",
-    "ur3-single-box-shadow",
-    "ur3-editor-panel-density"
-  ],
+  "decision_queue": null,
   "decision_recorded_at": "2026-11-17T13:20:00+08:00",
   "current_item": "OBS-3281 自然语言栏未识别→发给AI助手兜底按钮（用户15:07拍板）",
-  "awaiting": "用户人工冒烟测试 cycle-77 useGisPage 迁移（http://localhost:3001）——通过/无法测试",
+  "awaiting": "AI 面板清理验收（cycle 619）+ UC-5 工具栏紧凑版",
   "note": "周期328（15:27 追加）：OBS-3282 修复 —— 公网 AI 助手 500 根因=服务端 CORS 白名单缺公网 origin。gis-node.service 加 ALLOWED_ORIGINS=https://129.204.202.173:5175,... 并重启，agent 请求 500→400（正常守卫「未提供 AI Key」）。下一步：用户配置 deepseek 会话 Key。OBS-3281 已结案；R-3002 保持结案。",
   "public_preview_url": "https://129.204.202.173:5175/",
   "context_compacted": true,
   "skipped_reason": null,
   "decision_ref": "state/auto-cycle-decisions.md#用户-2026-11-19-0925-回复",
   "gate_count": 15,
-  "delivered_sha": "fc100e1",
+  "delivered_sha": "947d48f",
   "block_reason": "周期161 曾因 GitHub token 失效（R-5202）推送受阻；用户 15:58 提供新有效 PAT 后推送恢复，35facd6..cac8a49 已同步，R-5202 resolved。",
   "ops_recovery": {
     "preview_internal_ok": true,
@@ -1159,7 +1156,7 @@
     "ingress_resolved_at": "2026-11-27T14:44:00+08:00",
     "ingress_evidence": "https://129.204.202.173:5175/ -> HTTP 200 2231B (3/3)"
   },
-  "consecutive_skips": "reset_by_delivery_300",
+  "consecutive_skips": 0,
   "user_decisions": {
     "recorded_at": "2026-11-27T11:05:00+08:00",
     "ingress_allow": {
@@ -1181,21 +1178,23 @@
     }
   },
   "delivered_files": [
-    "client/src/pages/gis/NlQueryBar.jsx",
-    "/etc/systemd/system/gis-node.service (host, ALLOWED_ORIGINS)"
+    "client/src/pages/gis/AiSidePanel.jsx",
+    "client/src/styles.css",
+    "tests/specs/chrome-secondary-audit.cjs",
+    "docs/cycles/cycle-619-audit.md"
   ],
   "delivered_item": "TD-5201",
-  "delivered_evidence": "docs/cycles/risk-ledger.md OBS-3281",
-  "last_cycle_note": "cycle 618: SKIPPED（await_confirm）+ R-5204 证书复核（实测续期至 Dec 13，旧快照作废）。",
-  "last_cycle_at": "2026-12-09T14:12:00+08:00",
+  "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
+  "last_cycle_note": "cycle 619: 用户拍板删除 AI 面板自然语言栏+报告导出+欢迎区示例 chips（含 5 个孤儿模块）；欢迎区 🌐→内联 SVG。门禁 172/172+9/9+7/7+20/20，推送 947d48f。",
+  "last_cycle_at": "2026-12-09T14:57:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
     "status": "pushed",
-    "reason": "new_pat_ok",
+    "reason": "cycle-619 用户拍板删除类提交 + SVG 修复，一次成功",
     "risk": "R-5203",
     "pending_count": 0,
-    "pending_head": "bedccac"
+    "pending_head": "947d48f"
   },
   "daily_wrap_last": "2026-12-02",
   "push_recovery": {
@@ -1206,7 +1205,7 @@
     "result": "pushed",
     "remote_head": "34bc010"
   },
-  "last_cycle_type": "await_confirm",
+  "last_cycle_type": "user_directed",
   "daily_wrap": {
     "date": "2026-12-02",
     "cycles": "446-453",
