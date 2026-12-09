@@ -1186,7 +1186,7 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "docs/cycles/risk-ledger.md OBS-3281",
-  "last_cycle_note": "cycle 618: SKIPPED —— await_confirm（工具栏紧凑版验收待拍板，UC-5 OPEN）。",
+  "last_cycle_note": "cycle 618: SKIPPED（await_confirm）+ R-5204 证书复核（实测续期至 Dec 13，旧快照作废）。",
   "last_cycle_at": "2026-12-09T14:12:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
@@ -1195,7 +1195,7 @@
     "reason": "new_pat_ok",
     "risk": "R-5203",
     "pending_count": 0,
-    "pending_head": "9480997"
+    "pending_head": "bedccac"
   },
   "daily_wrap_last": "2026-12-02",
   "push_recovery": {
