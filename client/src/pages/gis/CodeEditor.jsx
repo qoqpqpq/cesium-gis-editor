@@ -17,7 +17,7 @@ import { highlightSelectionMatches } from "@codemirror/search";
 import { javascript } from "@codemirror/lang-javascript";
 import { oneDark } from "@codemirror/theme-one-dark";
 import { executeCesiumCode } from "./sandbox.js";
-import { EXAMPLES, DEFAULT_CODE } from "./examples.js";
+import { DEFAULT_CODE } from "./examples.js";
 
 const STORAGE_KEY = "gis-editor-code";
 const SPLIT_KEY = "gis-dock-split";
@@ -123,10 +123,6 @@ export default function CodeEditor({
   const [ctxMenu, setCtxMenu] = useState(null);
   const ctxMenuRef = useRef(null);
   const lastErrorRef = useRef(null); // 镜像 lastError 供 ctx menu 用（避免每帧重渲染）
-  // ===== 当前激活的示例 + 验证结果 =====
-  const [activeExampleId, setActiveExampleId] = useState(null);
-  const activeExampleIdRef = useRef(null); // 镜像 state，让 runRef.current（不重渲染）能读到
-  const [verification, setVerification] = useState(null); // { ok, results: [{name, expect, actual, pass}] }
 
   const errorCount = logs.filter((l) => l.level === "error").length;
 
@@ -139,84 +135,19 @@ export default function CodeEditor({
         lastErrorRef.current = { message: 'Cesium viewer 未就绪', line: null };
         return;
       }
-      // 跑前快照 features 数量（用于 expected.featureDelta 对比）
-      // 注：editorRef 是 prop，每帧都拿最新值；ctxRef 里的 editorApi 只在 viewer 初始化时 snapshot
-      const editor = editorRef?.current || ctxRef.current?.editorApi;
-      const featuresBefore = editor?.getFeatures?.().length ?? null;
       setRunning(true);
       const r = await executeCesiumCode(ctx, code);
       setRunning(false);
       r.logs.forEach(appendLog);
-      // 失败 / 成功都要进入 verification 流程；用 lastError 记录错误但继续跑
+      // 失败 / 成功都记录日志；用 lastError 记录错误但继续跑
       if (!r.ok) {
         const msg = `${r.error.message}${r.error.line ? ` (line ~${r.error.line})` : ""}`;
         appendLog({ level: "error", args: [msg] });
         lastErrorRef.current = { message: r.error.message, line: r.error.line || null };
-        // 不 return —— 继续走 verification，把"未完成"也显示出来
+        // 不 return —— 继续记录日志，把"未完成"也显示出来
       } else {
         appendLog({ level: "info", args: [`✓ 执行完成（${r.durationMs}ms）`] });
         lastErrorRef.current = null;
-      }
-      // ===== 如果是示例代码，对比 expected =====
-      const activeId = activeExampleIdRef.current;
-      if (activeId) {
-        const ex = EXAMPLES.find((e) => e.id === activeId);
-        if (ex && ex.expected) {
-          const featuresAfter = editor?.getFeatures?.().length ?? null;
-          const allLogText = r.logs.map((l) => (l.args || []).join(' ')).join('\n');
-          const results = [];
-          // 1) featureDelta 对比
-          if (typeof ex.expected.featureDelta === 'number' && featuresBefore !== null && featuresAfter !== null) {
-            const actualDelta = featuresAfter - featuresBefore;
-            results.push({
-              name: `feature 数量变化`,
-              expect: `${ex.expected.featureDelta >= 0 ? '+' : ''}${ex.expected.featureDelta}`,
-              actual: `${actualDelta >= 0 ? '+' : ''}${actualDelta}`,
-              pass: actualDelta === ex.expected.featureDelta,
-            });
-          }
-          // 2) noEntityChange 对比
-          if (ex.expected.noEntityChange && featuresBefore !== null && featuresAfter !== null) {
-            results.push({
-              name: `feature 数量不变`,
-              expect: '不变',
-              actual: `${featuresAfter - featuresBefore >= 0 ? '+' : ''}${featuresAfter - featuresBefore}`,
-              pass: featuresAfter === featuresBefore,
-            });
-          }
-          // 3) logIncludes
-          if (ex.expected.logIncludes) {
-            const hit = allLogText.includes(ex.expected.logIncludes);
-            results.push({
-              name: `日志包含「${ex.expected.logIncludes}」`,
-              expect: '包含',
-              actual: hit ? '✓ 已包含' : '✗ 未出现',
-              pass: hit,
-            });
-          }
-          // 4) logMatches（regex）
-          if (ex.expected.logMatches) {
-            const re = ex.expected.logMatches instanceof RegExp
-              ? ex.expected.logMatches
-              : new RegExp(ex.expected.logMatches);
-            const hit = re.test(allLogText);
-            results.push({
-              name: `日志匹配 ${String(ex.expected.logMatches)}`,
-              expect: '匹配',
-              actual: hit ? '✓ 已匹配' : '✗ 未匹配',
-              pass: hit,
-            });
-          }
-          const ok = results.length > 0 && results.every((r) => r.pass);
-          setVerification({ ok, results, hint: ex.expected.hint });
-          // 写一条 INFO/ERROR 综合结论
-          appendLog({
-            level: ok ? 'info' : 'error',
-            args: [ok
-              ? `✓ 示例「${ex.title}」验证通过（${results.filter((r) => r.pass).length}/${results.length}）`
-              : `✗ 示例「${ex.title}」验证未通过（${results.filter((r) => r.pass).length}/${results.length} 通过）`],
-          });
-        }
       }
     };
   }, [code, ctxRef]);
@@ -444,32 +375,6 @@ export default function CodeEditor({
       outputListRef.current.scrollTop = outputListRef.current.scrollHeight;
     }
   }, [logs]);
-
-  // 示例加载：工具栏入口已按用户反馈移除（cycle-596）；
-  // 保留本函数与 EXAMPLES/verification 链路，供后续重新接入口使用。
-  function loadExample(id) {
-    const ex = EXAMPLES.find((e) => e.id === id);
-    if (ex && viewRef.current) {
-      // 把当前内容入栈（撤销用）
-      pushHistory(viewRef.current.state.doc.toString());
-      viewRef.current.dispatch({
-        changes: { from: 0, to: viewRef.current.state.doc.length, insert: ex.code },
-      });
-      viewRef.current.focus();
-      // 立即写 localStorage，避免"自动 run"事件拿不到最新代码（updateListener 是 debounced 的）
-      try { localStorage.setItem(STORAGE_KEY, ex.code); } catch (_) {}
-      appendLog({ level: "info", args: [`加载示例：${ex.title}`] });
-      // 记录激活示例 id 用于 verification 对比
-      setActiveExampleId(id);
-      activeExampleIdRef.current = id; // 同步给 ref，避免 runRef.current 内 useEffect 重渲染未完成时拿到旧值
-      setVerification(null); // 新的运行清空旧结果
-      // 自动运行：用户选完示例通常想立刻看到结果，再点 Run 是断链
-      // 用 setTimeout 把 dispatch 推到下一个 tick，让 CodeMirror 先完成 state 更新
-      setTimeout(() => {
-        window.dispatchEvent(new CustomEvent("gis-run-code"));
-      }, 60);
-    }
-  }
 
   function clearCode() {
     if (!confirm("清空编辑器 + 移除地球上所有内容（实体/数据源/图层）？")) return;
@@ -843,29 +748,6 @@ export default function CodeEditor({
           <span className="console-hint muted small">console.* 输出 & 执行结果</span>
         </div>
 
-        {/* ===== 示例期望比对结果 ===== */}
-        {verification && (
-          <div className={"verification-banner " + (verification.ok ? "pass" : "fail")}>
-            <div className="verification-headline">
-              {verification.ok ? '✓ 验证通过' : '✗ 验证未通过'}
-              <span className="verification-count">
-                {verification.results.filter((r) => r.pass).length} / {verification.results.length}
-              </span>
-            </div>
-            <div className="verification-results">
-              {verification.results.map((r, i) => (
-                <div key={i} className={"verification-row " + (r.pass ? "pass" : "fail")}>
-                  <span className="v-icon">{r.pass ? '✓' : '✗'}</span>
-                  <span className="v-name">{r.name}</span>
-                  <span className="v-actual">{r.actual}</span>
-                </div>
-              ))}
-            </div>
-            {verification.hint && (
-              <div className="verification-hint">💡 {verification.hint}</div>
-            )}
-          </div>
-        )}
         {logs.length === 0 ? (
           <div className="console-empty muted small">
             暂无输出。运行代码或让 AI 生成代码后点击 ▶ Run 即可在此查看 console / 错误。
