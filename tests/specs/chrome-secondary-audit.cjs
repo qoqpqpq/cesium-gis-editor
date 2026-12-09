@@ -3,7 +3,7 @@
  * 门禁：chrome-secondary-audit（周期 135 / UR-4 Slice5 回归保护）
  *
  * Slice5 把全局 chrome + 二级控件（.nav-item / .tabs+.tab / .toast / .sandcastle-* /
- * .output-send-ai / .ai-auto-toggle / .ai-chip / .file-loader-btn / .file-drop-zone /
+ * .output-send-ai / .ai-auto-toggle / .file-loader-btn / .file-drop-zone /
  * .editor-toolbar-btn / .editor-tool-btn / .editor-action-row .btn-link / .model-chip / .key-item）
  * 的硬编码过渡收敛 var(--duration) var(--ease)、裸 px token 化、toast 背景 token 化、
  * azure→cyan 渐变统一 --grad-brand、新增 --space-7px。
@@ -34,7 +34,7 @@ const rules = new Map();
 }
 
 const CLUSTER = ['.nav-item', '.tab', '.toast', '.sandcastle-ai-btn', '.output-send-ai',
-  '.ai-auto-toggle', '.ai-chip', '.sandcastle-run-btn', '.sandcastle-icon-btn',
+  '.ai-auto-toggle', '.sandcastle-run-btn', '.sandcastle-icon-btn',
   '.file-loader-btn', '.file-drop-zone', '.editor-toolbar-btn', '.editor-tool-btn',
   '.editor-action-row .btn-link', '.model-chip', '.key-item'];
 
@@ -48,7 +48,7 @@ function check(name, ok, detail) {
 console.log('--- chrome-secondary-audit（周期 135 / 全局 chrome + 二级控件）---');
 
 const missing = CLUSTER.filter((s) => !rules.has(s));
-check('K0: 簇内 16 个选择器全部存在', missing.length === 0, missing.length ? `缺失：${missing.join('、')}` : '16/16');
+check('K0: 簇内 15 个选择器全部存在', missing.length === 0, missing.length ? `缺失：${missing.join('、')}` : '15/15');
 
 const bodies = CLUSTER.filter((s) => rules.has(s)).map((s) => rules.get(s)).join('\n');
 const stripped = bodies.replace(/\/\*[\s\S]*?\*\//g, '');

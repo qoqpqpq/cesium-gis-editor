@@ -1986,115 +1986,7 @@ textarea.input {
   touch-action: pan-y;
 }
 
-/* ============== 阶段 3 AI 智能体 · NL 查询条 ============== */
-.nl-bar {
-  border-bottom: 1px solid var(--border);
-  padding: var(--space-2) var(--space-10px);
-  background: var(--panel-soft);
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-6px);
-  overscroll-behavior: contain;
-}
-.nl-bar-row {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-6px);
-  flex-wrap: wrap;
-}
-.nl-bar-secondary {
-  margin-top: var(--gap-2px);
-}
-.nl-bar-label {
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
-  color: var(--text-soft, var(--color-gray-500));
-}
-.nl-bar-input {
-  flex: 1 1 200px;
-  min-width: 0;
-  font-size: var(--fs-base);
-}
-.nl-bar-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gap-4px);
-}
-.nl-result {
-  font-size: var(--fs-md);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: var(--space-6px) var(--space-2);
-  background: var(--panel, var(--color-white));
-}
-.nl-result-error { border-color: #ff7875; background: rgba(255,77,79,.05); }
-.nl-result-ok { border-color: var(--accent); }
-.nl-result-summary { font-weight: var(--fw-semibold); margin-bottom: var(--gap-4px); }
-.nl-result-rule { font-family: ui-monospace, monospace; font-size: var(--fs-md); padding: 1px 0; }
-.nl-result-hints { font-size: var(--fs-sm); color: var(--text-soft, var(--color-gray-500)); margin-top: var(--gap-4px); }
-.nl-result-actions { display: flex; gap: var(--gap-6px); margin-top: var(--gap-6px); }
-
-.nl-suggestions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-4px);
-  max-height: 220px;
-  overflow: auto;
-}
-.nl-suggestions-empty {
-  font-size: var(--fs-sm);
-  color: var(--text-soft, var(--color-gray-500));
-  padding: var(--space-1) 0;
-}
-.nl-suggestion {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--gap-1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: var(--space-6px) var(--space-2);
-  background: var(--panel, var(--color-white));
-  cursor: pointer;
-  text-align: left;
-  font-size: var(--fs-md);
-  width: 100%;
-}
-.nl-suggestion:hover { border-color: var(--accent); background: var(--panel-soft, rgba(90,209,255,.06)); }
-.nl-suggestion-icon { font-size: var(--fs-2xl); flex: 0 0 20px; text-align: center; }
-.nl-suggestion-text { display: flex; flex-direction: column; gap: var(--gap-1px); flex: 1; min-width: 0; }
-.nl-suggestion-label { font-weight: var(--fw-semibold); color: var(--text, #222); }
-.nl-suggestion-reason { color: var(--text-soft, var(--color-gray-500)); }
-
-.nl-bar-report { position: relative; }
-.nl-report-menu {
-  position: absolute;
-  right: 0;
-  top: 100%;
-  margin-top: var(--gap-4px);
-  z-index: 100;
-  width: 260px;
-  background: var(--panel, var(--color-white));
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: var(--gap-1);
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-}
-
 .btn-link.active, .btn-link.small.active { color: var(--link); }
-
-/* 精简合并：「⋯ 更多」下拉（解析 / AI 建议） */
-.nl-more-menu {
-  width: 150px;
-  padding: var(--space-3px);
-  gap: var(--gap-2px);
-}
-.nl-more-menu .btn-link {
-  justify-content: flex-start;
-  text-align: left;
-  padding: var(--space-1) var(--space-2);
-}
 
 .ai-welcome {
   text-align: center;
@@ -3051,30 +2943,6 @@ textarea.input {
   gap: var(--gap-1);
   justify-content: flex-end;
   background: var(--ink-15);
-}
-
-/* Example chips */
-.ai-example-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gap-6px);
-  margin-top: var(--gap-2);
-  justify-content: center;
-}
-.ai-chip {
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--text-soft);
-  padding: var(--space-1) var(--space-10px);
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-md);
-  cursor: pointer;
-  transition: all var(--duration) var(--ease);
-}
-.ai-chip:hover {
-  background: var(--primary);
-  color: var(--on-primary);
-  border-color: var(--primary);
 }
 
 /* AI 平台选择器 */
@@ -5940,15 +5808,6 @@ textarea.input {
   white-space: nowrap;
   padding: var(--space-6px) var(--space-10px);
   border-radius: var(--radius-base);
-}
-
-/* UC-2: 示例 chips 收纳 —— 「更多建议」展开后独占一行 */
-.ai-example-chips-more {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gap-6px);
-  justify-content: center;
-  flex: 1 1 100%;
 }
 
 /* UC-3: 消息级控件 hover 化 —— 默认不占视觉，悬停/聚焦消息时才浮现（应用按钮 + 已调用工具 chips） */
