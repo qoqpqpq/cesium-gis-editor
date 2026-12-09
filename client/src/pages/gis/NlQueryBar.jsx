@@ -36,6 +36,7 @@ export default function NlQueryBar({ sceneContext, fields = [] }) {
   const [open, setOpen] = useState(false); // UC-2: 自然语言栏默认收起（用户反馈该栏使用率低，收纳后减少暴露控件）
   const [showSuggest, setShowSuggest] = useState(false);
   const [showReportMenu, setShowReportMenu] = useState(false);
+  const [showMore, setShowMore] = useState(false); // 精简合并：解析 / AI 建议 收进「⋯ 更多」
   const [reportAiDesc, setReportAiDesc] = useState('');
   const [reportTitle, setReportTitle] = useState('GIS 场景报告');
   const inputRef = useRef(null);
@@ -177,17 +178,36 @@ export default function NlQueryBar({ sceneContext, fields = [] }) {
           placeholder="例：name 含 北京 且 area 大于 1000"
           title="支持中文短语：含/是/大于/为空/bbox 范围；用「且」叠加，「或」切 OR 组"
         />
-        <button className="btn small" onClick={handleNlParse} disabled={!nlInput.trim()}>
-          解析
-        </button>
-        <button
-          className="btn-link small"
-          onClick={handleNlCode}
-          disabled={!nlInput.trim()}
-          title="把自然语言转成 cesium 代码片段（本地草稿引擎）"
-        >
+        <button className="btn-link small" onClick={handleNlCode} disabled={!nlInput.trim()} title="把自然语言转成 cesium 代码片段（本地草稿引擎）">
           ✨→代码
         </button>
+        <div className="nl-bar-more" style={{ position: 'relative' }}>
+          <button
+            className={'btn-link small' + (showMore ? ' active' : '')}
+            onClick={() => setShowMore(!showMore)}
+            title="更多操作：解析自然语言 / 智能过滤建议"
+          >
+            ⋯ 更多
+          </button>
+          {showMore && (
+            <div className="nl-report-menu nl-more-menu" onMouseLeave={() => setShowMore(false)}>
+              <button
+                className="btn-link small"
+                onClick={() => { handleNlParse(); setShowMore(false); }}
+                disabled={!nlInput.trim()}
+              >
+                解析
+              </button>
+              <button
+                className={'btn-link small' + (showSuggest ? ' active' : '')}
+                onClick={() => { setShowSuggest(!showSuggest); setShowMore(false); }}
+                disabled={!sceneContext}
+              >
+                AI 建议 {suggestions.length ? `(${suggestions.length})` : ''}
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       {nlResult?.error && (
@@ -250,14 +270,6 @@ export default function NlQueryBar({ sceneContext, fields = [] }) {
       )}
 
       <div className="nl-bar-row nl-bar-secondary">
-        <button
-          className={'btn-link small' + (showSuggest ? ' active' : '')}
-          onClick={() => setShowSuggest(!showSuggest)}
-          disabled={!sceneContext}
-          title="基于当前场景特征的智能过滤建议"
-        >
-          ✨ AI 建议 {suggestions.length ? `(${suggestions.length})` : ''}
-        </button>
         <span className="muted small" style={{ flex: 1 }} />
         <div className="nl-bar-report" style={{ position: 'relative' }}>
           <button
