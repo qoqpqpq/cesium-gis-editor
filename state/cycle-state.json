@@ -1430,11 +1430,11 @@
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pending",
-    "reason": "cycle-659 推送失败：首推 Operation too slow(128)+重试1 Authentication failed(128)+重试2 Operation too slow(128)，R-5203 抖动耗尽",
+    "status": "pushed",
+    "reason": "cycle-659 补推成功（e238d01..8283d8c），pending 已清零",
     "risk": "R-5203",
-    "pending_count": 1,
-    "pending_head": "d61061d"
+    "pending_count": 0,
+    "pending_head": null
   },
   "daily_wrap_last": "2026-12-10",
   "push_recovery": {
