@@ -1623,16 +1623,16 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "cycle 692: SKIPPED（await_confirm 第77轮）。守卫全绿（双服务/5175=200/3001=200/TLS Dec 9→Dec 16 GMT）。无源码改动。",
+  "last_cycle_note": "cycle 692: SKIPPED（await_confirm 第77轮）+ 推送 3×128 待补推（pending_head=3661cc9）。守卫全绿。",
   "last_cycle_at": "2026-12-12T15:10:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pushed",
-    "reason": "cycle-685 补推成功（167faff..4013c01），pending 已清零",
+    "status": "pending",
+    "reason": "cycle-692 推送失败：首推+重试1+重试2 均 Operation too slow(128)，R-5203 抖动耗尽",
     "risk": "R-5203",
-    "pending_count": 0,
-    "pending_head": null
+    "pending_count": 1,
+    "pending_head": "3661cc9"
   },
   "daily_wrap_last": "2026-12-11",
   "push_recovery": {
