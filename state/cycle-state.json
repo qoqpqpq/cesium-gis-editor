@@ -1839,7 +1839,7 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "cycle 728: SKIPPED（await_confirm 第113轮）。守卫全绿（双服务/5175=200/3001=200/TLS Dec 9→Dec 16 GMT）。无源码改动。",
+  "last_cycle_note": "cycle 728: SKIPPED（await_confirm 第113轮）。守卫全绿（双服务/5175=200/3001=200/TLS 已更新：Dec 12 23:32 GMT→Dec 19 15:32 GMT，新窗口~6天）。无源码改动。",
   "last_cycle_at": "2026-12-14T03:10:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
@@ -1865,5 +1865,10 @@
     "cycles": "446-453",
     "doc": "docs/cycles/daily-2026-12-02.md"
   },
-  "bugs_open": 0
+  "bugs_open": 0,
+  "tls": {
+    "notBefore": "2026-12-12T23:32:27Z",
+    "notAfter": "2026-12-19T15:32:26Z",
+    "note": "03:00 reload 拾取新证书（替代 Dec 9→Dec 16），无紧迫性"
+  }
 }
