@@ -20,9 +20,10 @@
 - **UR-2 布局与密度简化**：
 > **UR-2 状态（cycle 745，2026-12-14 19:30）：✅ 已交付** — `index.jsx` **1100 → 247 行**（cycle 139–142 拆分 `useGisPage` + 视觉密度精简）；间距/圆角/阴影/字距 scale 迁移全生效（`css-duplication-audit` A9/A16/A17/A18/A19/A20 全部 PASS）；`index.jsx` 无内联样式重复（唯一 `style={{'--left-w'...}}` 为动态 CSS 变量，合法）；**功能零回归**：回归 172/172、双主题运行时无暗色块（暗 `rgba(31,111,235,0.12)` / 亮 `rgba(79,108,255,0.06)`）。
 - **UR-3 组件视觉统一**：
-> **UR-3 进度（cycle 747，2026-12-14 21:25）· 切片 2 ✅ 按钮族 `:active` 按压态统一**：新增 1 条分组 `:active:not(:disabled)` 规则覆盖 **18 个按钮类选择器**，`transform: translateY(1px)`（沿用代码库既有 translateY 模式；排除已有独立 active 的 4 类：`.theme-toggle`/`.ai-key-btn`/`.gis-share-view-btn`/`.sandcastle-run-btn`）；零硬编码、`:not(:disabled)` 防误触、纯表现层；回归 172/172、CSS 四件 9/9+7/7+20/20+6/6、双主题不破。
+> **UR-3 进度（cycle 748，2026-12-14 22:32）· 切片 3 ✅ 输入/下拉族 `:focus` 边框色统一**：5 处 focus 规则从 `var(--primary-70)`×3/`var(--indigo-40)`×1/`var(--primary-30)`×1 统一为 `var(--primary)`（`.col-picker-fields`/`.attr-add-field-bar`/`.print-export-row`/`.query-builder-rule`/`.analysis-row`）；零硬编码、双主题不破；回归末轮 172/172（首两轮 171/172 为 rrf 间歇浮点/时序抖动，无 CSS 依赖，非本轮引入）；CSS 四件 9/9+7/7+20/20+6/6。
+> **UR-3 切片 2 ✅（cycle 747）**：按钮族 `:active` 按压态统一（18 选择器 `transform: translateY(1px)`）。
 > **UR-3 切片 1 ✅（cycle 746）**：按钮族 `:focus-visible` 统一（21 选择器 `outline: 2px solid var(--primary); outline-offset: 2px`）。
-> **剩余切片**：③ 输入族 focus 一致性收口（`.opacity-slider`/`.col-picker-fields select` 现 `outline:none` + border-color 替代，可评估是否统一加 `:focus-visible`）；④ 卡片/弹窗/面板内边距·边框一致（当前已全 token 化，可能仅需验证结案）。
+> **剩余切片**：④ 卡片/弹窗/面板/弹窗最终核验结案（卡片/面板已确认 token 化；核验弹窗族 `.ctx-popup`/`.editor-popup-*` 后收口结案）。
 - **UR-4 字体与层次**：统一字号阶梯、字重、行高，强化信息层次。验收：字号使用收敛到 token 阶梯。
 
 约束：不改业务逻辑/协议/接口（纯表现层）；每阶段独立提交在 `feat/auto-cycle`；双主题（light/dark）全程不破。

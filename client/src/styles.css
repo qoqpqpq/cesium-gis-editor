@@ -3759,7 +3759,7 @@ textarea.input {
 }
 .col-picker-fields select:focus {
   outline: none;
-  border-color: var(--indigo-40);
+  border-color: var(--primary);
 }
 .col-picker-hint {
   margin-top: var(--gap-4px);
@@ -4967,7 +4967,7 @@ textarea.input {
 }
 .query-builder-rule select:focus,
 .query-builder-rule input:focus {
-  border-color: var(--primary-70);
+  border-color: var(--primary);
 }
 .qb-field { min-width: 110px; }
 .qb-op { min-width: 80px; }
@@ -5068,7 +5068,7 @@ textarea.input {
 }
 .attr-add-field-bar input:focus,
 .attr-add-field-bar select:focus {
-  border-color: var(--primary-70);
+  border-color: var(--primary);
 }
 .attr-drop-label {
   color: var(--muted);
@@ -5214,7 +5214,7 @@ textarea.input {
 .analysis-row select:focus,
 .analysis-row input:focus {
   outline: none;
-  border-color: var(--primary-30);
+  border-color: var(--primary);
 }
 .op-dropdown {
   position: relative;
@@ -5433,7 +5433,7 @@ textarea.input {
 }
 .print-export-row input:focus,
 .print-export-row select:focus {
-  border-color: var(--primary-70);
+  border-color: var(--primary);
 }
 .print-export-size {
   display: flex;
