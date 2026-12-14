@@ -1,8 +1,8 @@
 {
-  "current_cycle": 751,
+  "current_cycle": 752,
   "previous_cycle": 327,
   "last_run_status": "completed",
-  "last_run_at": "2026-12-15T02:22:00+08:00",
+  "last_run_at": "2026-12-15T03:22:00+08:00",
   "cycle_started_at": "2026-11-17T08:32:00+08:00",
   "cycle_completed_at": "2026-12-15T01:28:00+08:00",
   "current_round": 2,
@@ -1905,6 +1905,12 @@
       "status": "completed",
       "note": "UR-4 切片2 字重与行高档外值归一化",
       "at": "2026-12-15T02:22:00+08:00"
+    },
+    {
+      "cycle": 752,
+      "status": "completed",
+      "note": "UR-4 切片3 JSX 内联字号/字重 token 化 → UR-4 结案",
+      "at": "2026-12-15T03:22:00+08:00"
     }
   ],
   "rounds_completed": 0,
@@ -1913,9 +1919,7 @@
   "specs_added": 0,
   "merge_note": "merged feat/auto-cycle 远端(58 commit,cycle 22-28主线) + 本地(31 commit,cycle 15-21本会话); history 双方合并按 cycle 去重; 合并策略=merge 远端到本地(用户 2026-11-14 决策)",
   "lock": {
-    "held": false,
-    "cycle": 751,
-    "released_at": "2026-12-15T02:22:00+08:00"
+    "held": false
   },
   "status": "completed",
   "await_confirm_reason": "等用户对 AI 面板清理（cycle 619）与 UC-5 工具栏紧凑版给出验收结论",
@@ -1975,17 +1979,14 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "cycle 751: UR-4 切片2 字重与行高核对+档外值归一化——font-weight 71 处使用全 token 化（0 原始）；line-height 档外值 --lh-155/--lh-185 归一化为 --lh-normal/--lh-loose（8 处）+ 移除 2 条无用定义，阶梯净化 6 档；硬编码 0；CSS 四件 9/9+7/7+20/20+6/6；回归 172/172 干净",
+  "last_cycle_note": "cycle 752: UR-4 切片3 字号阶梯收口复核+JSX 内联字号/字重 token 化——ImageryTokenDialog.jsx 2 处 fontSize:13/fontWeight:600 → var(--fs-base)/var(--fw-semibold)；client/src 内联字号/字重 0；死 token 无；CSS 四件 9/9+7/7+20/20+6/6；回归 172/172 → UR-4 结案（UI-REFACTOR 四阶段全闭环）",
   "last_cycle_at": "2026-12-15T01:28:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pushed",
-    "cycle": 751,
-    "head": "471ac6e",
-    "verified": "remote==local",
-    "risk": "R-5203",
-    "attempts": 1
+    "status": "pending",
+    "reason": "待推送 cycle 752",
+    "last_success_head": "5242917"
   },
   "daily_wrap_last": "2026-12-13",
   "push_recovery": {
@@ -2036,11 +2037,19 @@
   },
   "pending_head": "445aa95",
   "ur4": {
-    "status": "in_progress",
+    "status": "delivered",
     "slices_total": 3,
-    "slice_done": 2,
-    "slices_delivered_at": "2026-12-15T02:22:00+08:00",
-    "note": "切片1 字号收敛(39→1) + 切片2 行高档外值归一化(阶梯净化6档)；剩余 ③字号阶梯收口复核"
+    "slice_done": 3,
+    "slices_delivered_at": "2026-12-15T03:22:00+08:00",
+    "note": "UR-4 结案：切片1 字号收敛(39→1) + 切片2 字重行高档外值归一化(净化6档) + 切片3 JSX 内联字号/字重 token 化(0残留)；验收全达成"
   },
-  "cycle_type": "dev"
+  "cycle_type": "dev",
+  "ui_refactor": {
+    "status": "completed",
+    "ur1": "delivered",
+    "ur2": "delivered",
+    "ur3": "delivered",
+    "ur4": "delivered",
+    "completed_at": "2026-12-15T03:22:00+08:00"
+  }
 }

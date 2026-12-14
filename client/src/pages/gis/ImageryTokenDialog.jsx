@@ -69,7 +69,7 @@ export default function ImageryTokenDialog({ onSave, onSkip, hasOverride = false
 
           {/* 天地图 Token */}
           <div>
-            <div style={{ marginBottom: 6, fontSize: 13, fontWeight: 600 }}>🗺 天地图 Token</div>
+            <div style={{ marginBottom: 6, fontSize: 'var(--fs-base)', fontWeight: 'var(--fw-semibold)' }}>🗺 天地图 Token</div>
             <div className="muted small" style={{ marginBottom: 6 }}>
               前往 <a href="https://console.tianditu.gov.cn/" target="_blank" rel="noreferrer">console.tianditu.gov.cn</a> 注册获取
             </div>
@@ -96,7 +96,7 @@ export default function ImageryTokenDialog({ onSave, onSkip, hasOverride = false
 
           {/* Cesium Ion Token */}
           <div>
-            <div style={{ marginBottom: 6, fontSize: 13, fontWeight: 600 }}>🌐 Cesium Ion Token</div>
+            <div style={{ marginBottom: 6, fontSize: 'var(--fs-base)', fontWeight: 'var(--fw-semibold)' }}>🌐 Cesium Ion Token</div>
             <div className="muted small" style={{ marginBottom: 6 }}>
               前往 <a href="https://ion.cesium.com/tokens" target="_blank" rel="noreferrer">ion.cesium.com/tokens</a> 注册获取（用于 3D 地形、Bing 卫星等）
             </div>
