@@ -1903,8 +1903,8 @@
   "lock": {
     "held": false,
     "cycle": 749,
-    "acquired_at": "2026-12-14T23:28:00+08:00",
-    "released_at": "2026-12-14T23:28:00+08:00",
+    "acquired_at": "2026-12-14T23:35:00+08:00",
+    "released_at": "2026-12-14T23:35:00+08:00",
     "owner": "auto-cycle"
   },
   "status": "completed",
@@ -1970,12 +1970,11 @@
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pushed",
-    "reason": "cycle-748 推送成功（d092d6d..707a403），ls-remote 验证远端=本地 HEAD",
+    "status": "pending",
+    "reason": "cycle-749 推送持续失败（3 次 Auth failed/slow + 补推超时），R-5203 抖动；ls-remote 确认 token 有效、远端 b7e60c4 无分叉",
     "risk": "R-5203",
-    "attempts": 1,
-    "pending_count": 0,
-    "pending_head": null
+    "pending_count": 1,
+    "pending_head": "445aa95"
   },
   "daily_wrap_last": "2026-12-13",
   "push_recovery": {
@@ -2021,5 +2020,6 @@
     "slices_total": 4,
     "delivered_at": "2026-12-14T23:28:00+08:00",
     "note": "4 切片全部交付：①按钮 :focus-visible ②按钮 :active ③输入族 focus 色 ④editor 覆盖层族 border·radius；5 族 token 化一致、双主题不破、回归 172/172、硬编码 0"
-  }
+  },
+  "pending_head": "445aa95"
 }
