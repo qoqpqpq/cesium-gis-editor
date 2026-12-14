@@ -24,6 +24,8 @@
 > 4 切片：① 按钮族 `:focus-visible` 统一（21 选择器 outline 2px var(--primary)，cycle 746）；② 按钮族 `:active` 按压态统一（18 选择器 translateY(1px)，cycle 747）；③ 输入/下拉族 `:focus` 边框色统一（5 处 → var(--primary)，cycle 748）；④ editor 覆盖层族（`.editor-popup`/`.editor-modal`）border·radius 统一（white-12/radius-md）+ 全族 token 化核验（cycle 749）。
 > 备注：卡片/面板族（`.card`/`.usage-panel`）已确认 token 化一致；`--gap-*` 作 padding 为代码库既有模式（37 处，`--space-20px` 不存在，属 UR-2 范围已结案）不动。
 - **UR-4 字体与层次**：统一字号阶梯、字重、行高，强化信息层次。验收：字号使用收敛到 token 阶梯。
+> **UR-4 切片 1 ✅（cycle 750，2026-12-15 01:26）· 字号使用收敛到 token 阶梯**：`.usage-panel`/`.usage-card`/`.usage-table`/`.usage-session-*`/`.ai-scene-desc-*` 组件族 **23 处 rem 字号** → 最近 `var(--fs-*)` px token（0.72–1.5rem → 11.5–20px，16px 根基准；含 `--fs-sm-half`/`--fs-md`/`--fs-base`/`--fs-lg`/`--fs-xl`/`--fs-2xl`/`--fs-3xl`/`--fs-4xl`）；非 token 原始字号 **39 → 1 处**（仅 `.md-code` 0.92em 上下文相对单位，刻意保留）；零硬编码、双主题不破、CSS 四件 9/9+7/7+20/20+6/6；回归末轮 172/172（首轮 171/172 为 `sandbox-perf-benchmark.cjs` 负载时序抖动，无 CSS 依赖，非本轮引入，R-5204 范围扩展）。
+> **剩余切片**：② 字重与行高核对（A11/A12 已 PASS，抽查信息层次字重梯度）；③ 字号阶梯收口复核。
 
 约束：不改业务逻辑/协议/接口（纯表现层）；每阶段独立提交在 `feat/auto-cycle`；双主题（light/dark）全程不破。
 

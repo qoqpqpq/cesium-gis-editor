@@ -426,10 +426,10 @@ p {
 }
 .usage-panel-title h3 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: var(--fs-2xl);
 }
 .usage-panel-icon {
-  font-size: 1.2rem;
+  font-size: var(--fs-4xl);
 }
 .usage-panel-controls {
   display: flex;
@@ -440,7 +440,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: var(--gap-6px);
-  font-size: 0.85rem;
+  font-size: var(--fs-lg);
   color: var(--text-soft);
 }
 .usage-panel-select select {
@@ -449,7 +449,7 @@ p {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: var(--space-1) var(--space-2);
-  font-size: 0.85rem;
+  font-size: var(--fs-lg);
 }
 .usage-panel-btn {
   background: var(--accent);
@@ -457,7 +457,7 @@ p {
   border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
   padding: var(--space-6px) var(--space-3);
-  font-size: 0.85rem;
+  font-size: var(--fs-lg);
   cursor: pointer;
   transition: opacity var(--duration) var(--ease);
 }
@@ -479,7 +479,7 @@ p {
   border-radius: var(--radius-sm);
   padding: var(--gap-1) var(--gap-2);
   color: var(--danger);
-  font-size: 0.9rem;
+  font-size: var(--fs-lg);
 }
 .usage-panel-cards {
   display: grid;
@@ -493,30 +493,30 @@ p {
   padding: var(--gap-2);
 }
 .usage-card-label {
-  font-size: 0.8rem;
+  font-size: var(--fs-base);
   color: var(--text-soft);
   margin-bottom: var(--gap-4px);
 }
 .usage-card-value {
-  font-size: 1.5rem;
+  font-size: var(--fs-4xl);
   font-weight: var(--fw-semibold);
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 .usage-card-sub {
-  font-size: 0.72rem;
+  font-size: var(--fs-sm-half);
   color: var(--muted);
   margin-top: var(--gap-4px);
 }
 .usage-panel-section h4 {
   margin: 0 0 var(--gap-1) 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-xl);
   color: var(--text);
 }
 .usage-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: var(--fs-lg);
 }
 .usage-table th,
 .usage-table td {
@@ -529,18 +529,18 @@ p {
 .usage-table th {
   color: var(--text-soft);
   font-weight: var(--fw-medium);
-  font-size: 0.78rem;
+  font-size: var(--fs-md);
   text-transform: uppercase;
   letter-spacing: var(--ls-0-05em);
 }
 .usage-table-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.78rem;
+  font-size: var(--fs-md);
 }
 .usage-table--compact th,
 .usage-table--compact td {
   padding: var(--space-1) var(--space-2);
-  font-size: 0.78rem;
+  font-size: var(--fs-md);
 }
 .usage-sessions {
   list-style: none;
@@ -568,14 +568,14 @@ p {
   text-align: left;
   cursor: pointer;
   color: var(--text);
-  font-size: 0.85rem;
+  font-size: var(--fs-lg);
 }
 .usage-session-summary:hover {
   background: var(--surface);
 }
 .usage-session-id {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.78rem;
+  font-size: var(--fs-md);
   color: var(--text-soft);
 }
 .usage-session-meta {
@@ -593,7 +593,7 @@ p {
 }
 .usage-session-rounds {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-md);
 }
 .usage-rounds {
   padding: 0 var(--space-14px) var(--space-3);
@@ -602,7 +602,7 @@ p {
 }
 .usage-panel-empty {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-lg);
   padding: var(--gap-1) 0;
 }
 @media (max-width: 640px) {
@@ -1714,15 +1714,15 @@ textarea.input {
   gap: var(--gap-1);
 }
 .ai-scene-desc-icon {
-  font-size: 1.1rem;
+  font-size: var(--fs-3xl);
 }
 .ai-scene-desc-title {
   font-weight: var(--fw-semibold);
-  font-size: 0.95rem;
+  font-size: var(--fs-xl);
   color: var(--text);
 }
 .ai-scene-desc-model {
-  font-size: 0.78rem;
+  font-size: var(--fs-md);
   color: var(--text-soft);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -1734,7 +1734,7 @@ textarea.input {
   border-radius: var(--radius-sm);
   padding: var(--space-2px) var(--space-2);
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: var(--fs-lg);
 }
 .ai-scene-desc-close:hover {
   color: var(--text);
@@ -1742,7 +1742,7 @@ textarea.input {
 }
 .ai-scene-desc-body {
   color: var(--text);
-  font-size: 0.92rem;
+  font-size: var(--fs-xl);
   line-height: var(--lh-155);
   max-height: 180px;
   overflow-y: auto;

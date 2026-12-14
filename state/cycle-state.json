@@ -1,13 +1,13 @@
 {
-  "current_cycle": 749,
+  "current_cycle": 750,
   "previous_cycle": 327,
   "last_run_status": "completed",
-  "last_run_at": "2026-12-15T00:20:00+08:00",
+  "last_run_at": "2026-12-15T01:28:00+08:00",
   "cycle_started_at": "2026-11-17T08:32:00+08:00",
-  "cycle_completed_at": "2026-12-14T23:28:00+08:00",
+  "cycle_completed_at": "2026-12-15T01:28:00+08:00",
   "current_round": 2,
   "round_status": "completed",
-  "round_completed_at": "2026-12-14T23:28:00+08:00",
+  "round_completed_at": "2026-12-15T01:28:00+08:00",
   "round_summary": "Cycle 28 R2: sqlitePragmas.js 边界深度测试 (73 PASS)",
   "model": "sensenova-6.8-flash-lite",
   "branch": "feat/auto-cycle",
@@ -1893,6 +1893,12 @@
       "status": "done",
       "summary": "UR-3 切片4 editor 覆盖层族 border·radius 统一 + UR-3 结案；回归 172/172；CSS 四件全绿",
       "ts": "2026-12-14T23:28:00+08:00"
+    },
+    {
+      "cycle": 750,
+      "status": "done",
+      "summary": "UR-4 切片1 字号收敛到 token 阶梯（23 处 rem→px token）；回归 172/172；CSS 四件全绿",
+      "ts": "2026-12-15T01:28:00+08:00"
     }
   ],
   "rounds_completed": 0,
@@ -1902,9 +1908,9 @@
   "merge_note": "merged feat/auto-cycle 远端(58 commit,cycle 22-28主线) + 本地(31 commit,cycle 15-21本会话); history 双方合并按 cycle 去重; 合并策略=merge 远端到本地(用户 2026-11-14 决策)",
   "lock": {
     "held": false,
-    "cycle": 749,
-    "acquired_at": "2026-12-15T00:20:00+08:00",
-    "released_at": "2026-12-15T00:20:00+08:00",
+    "cycle": 750,
+    "acquired_at": "2026-12-15T01:28:00+08:00",
+    "released_at": "2026-12-15T01:28:00+08:00",
     "owner": "auto-cycle"
   },
   "status": "completed",
@@ -1965,8 +1971,8 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "每日归档轮（2026-12-14 收尾）：daily-2026-12-14.md 落盘，覆盖 737-749；UR-1/2/3 结案；R-5203/5204 记录；下一轮 cycle 750 推进 UR-4",
-  "last_cycle_at": "2026-12-14T23:28:00+08:00",
+  "last_cycle_note": "cycle 750: UR-4 切片1 字号收敛——.usage-panel/.ai-scene-desc 族 23 处 rem→var(--fs-*) px token，非 token 原始字号 39→1（仅 .md-code em 保留）；回归末轮 172/172（首轮 sandbox-perf-benchmark 负载时序抖动，无 CSS 依赖，R-5204 扩展）；CSS 四件全绿；硬编码 0",
+  "last_cycle_at": "2026-12-15T01:28:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
@@ -2024,5 +2030,12 @@
     "delivered_at": "2026-12-14T23:28:00+08:00",
     "note": "4 切片全部交付：①按钮 :focus-visible ②按钮 :active ③输入族 focus 色 ④editor 覆盖层族 border·radius；5 族 token 化一致、双主题不破、回归 172/172、硬编码 0"
   },
-  "pending_head": "445aa95"
+  "pending_head": "445aa95",
+  "ur4": {
+    "status": "in_progress",
+    "slice_done": 1,
+    "slices_total": 3,
+    "delivered_at": "2026-12-15T01:28:00+08:00",
+    "note": "切片1 字号使用收敛到 token 阶梯（39→1 处原始值）；剩余 ②字重行高核对 ③字号阶梯复核"
+  }
 }
