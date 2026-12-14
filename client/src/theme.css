@@ -205,6 +205,60 @@
  * 原 styles.css 的 :root 变量仍然是"dark 默认值",
  * 这里显式[data-theme="light"]覆写一次即可.
  */
+  /* UR-1 颜色收敛（cycle 743）：AI 面板 / 代码编辑器 / 控制台 / 覆盖图等深色组件的语义 token。
+     这些组件双主题下恒为深色，故只在暗色 :root 定义；不写亮主题覆盖。 */
+  --splitter-hover: #2a3140;
+  --glow-ok: rgba(22, 163, 74, 0.18);
+  --glow-warn: rgba(217, 119, 6, 0.18);
+  --glow-info: rgba(8, 145, 178, 0.18);
+  --glow-error: rgba(220, 38, 38, 0.18);
+  --ai-tag-fg: #a5b4fc;
+  --diff-side-fg: #9ca3af;
+  --md-heading-fg: #e6e9f4;
+  --md-code-bg: rgba(125, 211, 252, 0.12);
+  --ai-bold-fg: #fde68a;
+  --btn-warn-grad: linear-gradient(135deg, #f59e0b, #ea580c);
+  --modal-warn-bg: rgba(245, 158, 11, 0.15);
+  --modal-warn-border: rgba(245, 158, 11, 0.4);
+  --asis-warn-bg: rgba(245, 158, 11, 0.06);
+  --asis-warn-border: rgba(245, 158, 11, 0.5);
+  --run-green-grad: linear-gradient(180deg, var(--color-green-flat) 0%, #27ae60 100%);
+  --run-green-grad-hover: linear-gradient(180deg, #58d68d 0%, var(--color-green-flat) 100%);
+  --run-green-border: #229954;
+  --run-green-glow: rgba(46, 204, 113, 0.3);
+  --run-green-glow-strong: rgba(46, 204, 113, 0.45);
+  --run-disabled-bg: #3a4252;
+  --select-hover-border: #3d475c;
+  --vsplit-hover-bg: rgba(94, 234, 212, 0.1);
+  --vsplit-active-bg: rgba(94, 234, 212, 0.2);
+  --ctx-menu-grad: linear-gradient(180deg, #1a1f29 0%, var(--surface-dark-4) 100%);
+  --ctx-menu-border: #3b4252;
+  --ctx-item-fg: #d6dceb;
+  --ctx-error-hover-bg: rgba(220, 38, 38, 0.2);
+  --ctx-hint-fg: #8b91a3;
+  --gutters-fg: #858585;
+  --active-line-bg: rgba(125, 211, 252, 0.06);
+  --sel-soft-bg: rgba(125, 211, 252, 0.28);
+  --console-bg: #0a0c10;
+  --warn-tag-bg: #78350f;
+  --warn-tag-fg: #fed7aa;
+  --info-tag-bg: #0c4a6e;
+  --info-tag-fg: #bae6fd;
+  --file-sandbox-fg: #c4b5fd;
+  --popup-bg: #0d1320;
+  --picker-menu-bg: #1a2233;
+  --hero-ring-cyan: rgba(90, 209, 255, 0.4);
+  --hero-ring-violet: rgba(196, 163, 255, 0.4);
+  --hero-title-grad: linear-gradient(90deg, #f1f4ff 30%, var(--text-soft));
+  --article-cover-grad: linear-gradient(135deg, #1a2645, #243060);
+  --article-cover-shade: linear-gradient(to bottom, transparent 50%, rgba(11, 16, 32, 0.6) 100%);
+  --work-cover-grad: linear-gradient(135deg, #1e3050, #1a3a4a);
+  --work-cover-shade: linear-gradient(to bottom, transparent 40%, rgba(11, 16, 32, 0.5) 100%);
+  --pal-1: rgb(40, 110, 250);
+  --pal-2: rgb(60, 200, 240);
+  --pal-3: rgb(80, 220, 120);
+  --pal-4: rgb(250, 220, 80);
+  --pal-5: rgb(240, 80, 60);
 :root[data-theme="light"] {
   color-scheme: light;
 

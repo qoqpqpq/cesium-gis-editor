@@ -856,7 +856,7 @@ textarea.input {
   position: absolute;
   inset: -8px;
   border-radius: 28px;
-  background: conic-gradient(from 0deg, var(--primary-40), rgba(90, 209, 255, 0.4), rgba(196, 163, 255, 0.4), var(--primary-40));
+  background: conic-gradient(from 0deg, var(--primary-40), var(--hero-ring-cyan), var(--hero-ring-violet), var(--primary-40));
   z-index: -1;
   animation: hero-spin 8s linear infinite;
   opacity: 0.5;
@@ -876,7 +876,7 @@ textarea.input {
   font-weight: var(--fw-extrabold);
   margin-bottom: var(--gap-6px);
   letter-spacing: var(--ls-neg-0-4px);
-  background: linear-gradient(90deg, #f1f4ff 30%, var(--text-soft));
+  background: var(--hero-title-grad);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1045,7 +1045,7 @@ textarea.input {
 .article-card:hover::before { opacity: 1; }
 .article-cover {
   height: 120px;
-  background: linear-gradient(135deg, #1a2645, #243060);
+  background: var(--article-cover-grad);
   background-size: cover;
   background-position: center;
   position: relative;
@@ -1054,7 +1054,7 @@ textarea.input {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 50%, rgba(11, 16, 32, 0.6) 100%);
+  background: var(--article-cover-shade);
 }
 .article-body {
   padding: var(--space-14px) var(--space-4) var(--space-4);
@@ -1108,7 +1108,7 @@ textarea.input {
 }
 .work-cover {
   height: 120px;
-  background: linear-gradient(135deg, #1e3050, #1a3a4a);
+  background: var(--work-cover-grad);
   background-size: cover;
   position: relative;
 }
@@ -1116,7 +1116,7 @@ textarea.input {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 40%, rgba(11,16,32,0.5) 100%);
+  background: var(--work-cover-shade);
 }
 .work-body {
   padding: var(--space-14px) var(--space-4) var(--space-4);
@@ -1420,11 +1420,11 @@ textarea.input {
   margin: var(--space-6px) 0 var(--space-2px);
   background: linear-gradient(
     90deg,
-    rgb(40, 110, 250),
-    rgb(60, 200, 240),
-    rgb(80, 220, 120),
-    rgb(250, 220, 80),
-    rgb(240, 80, 60)
+    var(--pal-1),
+    var(--pal-2),
+    var(--pal-3),
+    var(--pal-4),
+    var(--pal-5)
   );
 }
 .legend-ticks {
@@ -1819,7 +1819,7 @@ textarea.input {
   transition: background var(--duration) var(--ease);
 }
 .gis-hsplitter:hover {
-  background: #2a3140;
+  background: var(--splitter-hover);
 }
 .gis-hsplitter:hover::before {
   background: var(--accent);
@@ -2239,10 +2239,10 @@ textarea.input {
   background: var(--muted);
   box-shadow: 0 0 0 3px transparent;
 }
-.ai-status-dot--ok { background: var(--success); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
-.ai-status-dot--warn { background: var(--warn); box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18); }
-.ai-status-dot--info { background: var(--accent); box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.18); }
-.ai-status-dot--error { background: var(--danger); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18); }
+.ai-status-dot--ok { background: var(--success); box-shadow: 0 0 0 3px var(--glow-ok); }
+.ai-status-dot--warn { background: var(--warn); box-shadow: 0 0 0 3px var(--glow-warn); }
+.ai-status-dot--info { background: var(--accent); box-shadow: 0 0 0 3px var(--glow-info); }
+.ai-status-dot--error { background: var(--danger); box-shadow: 0 0 0 3px var(--glow-error); }
 .ai-status-text {
   display: flex;
   flex-direction: column;
@@ -2603,7 +2603,7 @@ textarea.input {
 .ai-tool-chips-label {
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  color: #a5b4fc;
+  color: var(--ai-tag-fg);
   margin-right: var(--gap-4px);
   letter-spacing: var(--ls-0-02em);
 }
@@ -2696,7 +2696,7 @@ textarea.input {
   text-align: center;
   padding: var(--gap-6px);
   background: var(--ai-code-head-bg);
-  color: #9ca3af;
+  color: var(--diff-side-fg);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
   border-bottom: 1px solid var(--ai-code-border);
@@ -2792,7 +2792,7 @@ textarea.input {
 .md-h {
   margin: var(--space-10px) 0 var(--space-6px);
   font-weight: var(--fw-bold);
-  color: #e6e9f4;
+  color: var(--md-heading-fg);
 }
 .md-h1 {
   font-size: var(--fs-2xl);
@@ -2815,7 +2815,7 @@ textarea.input {
   line-height: var(--lh-relaxed);
 }
 .md-code {
-  background: rgba(125, 211, 252, 0.12);
+  background: var(--md-code-bg);
   color: var(--accent-500);
   padding: var(--space-1px) var(--space-5px);
   border-radius: var(--radius-3);
@@ -2823,7 +2823,7 @@ textarea.input {
   font-size: 0.92em;
 }
 .ai-msg-text b {
-  color: #fde68a;
+  color: var(--ai-bold-fg);
   font-weight: var(--fw-semibold);
 }
 .ai-msg-text i {
@@ -2833,7 +2833,7 @@ textarea.input {
 
 /* 危险操作预警按钮 */
 .btn.warn {
-  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  background: var(--btn-warn-grad);
   border: none;
   color: var(--on-accent-fg);
 }
@@ -2874,8 +2874,8 @@ textarea.input {
 .ai-modal-warn {
   margin: 12px 1var(--space-6px) 0;
   padding: var(--space-10px) var(--space-14px);
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: var(--modal-warn-bg);
+  border: 1px solid var(--modal-warn-border);
   border-radius: var(--radius-sm);
   color: var(--warn);
   font-size: var(--fs-base);
@@ -2973,8 +2973,8 @@ textarea.input {
 
 /* "非代码块降级为文字" 提示 */
 .ai-msg-text-asis {
-  background: rgba(245, 158, 11, 0.06);
-  border-left: 3px solid rgba(245, 158, 11, 0.5);
+  background: var(--asis-warn-bg);
+  border-left: 3px solid var(--asis-warn-border);
   padding: var(--space-2) var(--space-10px);
   border-radius: var(--radius-sm);
   font-size: var(--fs-md);
@@ -3118,29 +3118,29 @@ textarea.input {
   align-items: center;
   gap: var(--gap-3px);
   padding: var(--space-3px) var(--space-2);
-  background: linear-gradient(180deg, var(--color-green-flat) 0%, #27ae60 100%);
+  background: var(--run-green-grad);
   color: var(--on-accent-fg);
-  border: 1px solid #229954;
+  border: 1px solid var(--run-green-border);
   border-radius: var(--radius-sm);
   font-size: var(--fs-sm);
   line-height: var(--lh-snug);
   font-weight: var(--fw-semibold);
   cursor: pointer;
   transition: all var(--duration) var(--ease);
-  box-shadow: 0 1px 3px rgba(46, 204, 113, 0.3);
+  box-shadow: 0 1px 3px var(--run-green-glow);
   flex-shrink: 0;
 }
 .sandcastle-run-btn:hover:not(:disabled) {
-  background: linear-gradient(180deg, #58d68d 0%, var(--color-green-flat) 100%);
-  box-shadow: 0 2px 6px rgba(46, 204, 113, 0.45);
+  background: var(--run-green-grad-hover);
+  box-shadow: 0 2px 6px var(--run-green-glow-strong);
   transform: translateY(-1px);
 }
 .sandcastle-run-btn:active:not(:disabled) {
   transform: translateY(0);
-  box-shadow: 0 1px 2px rgba(46, 204, 113, 0.3);
+  box-shadow: 0 1px 2px var(--run-green-glow);
 }
 .sandcastle-run-btn:disabled {
-  background: #3a4252;
+  background: var(--run-disabled-bg);
   border-color: var(--surface-dark-8);
   color: var(--text-meta);
   cursor: not-allowed;
@@ -3183,7 +3183,7 @@ textarea.input {
   min-width: 0;
 }
 .sandcastle-select:hover {
-  border-color: #3d475c;
+  border-color: var(--select-hover-border);
 }
 .sandcastle-select:focus {
   border-color: var(--primary);
@@ -3278,14 +3278,14 @@ textarea.input {
     width var(--duration) var(--ease);
 }
 .dock-vsplitter:hover {
-  background: rgba(94, 234, 212, 0.1);
+  background: var(--vsplit-hover-bg);
 }
 .dock-vsplitter:hover .dock-vsplitter-handle {
   background: var(--accent);
   width: 56px;
 }
 .dock-vsplitter:active {
-  background: rgba(94, 234, 212, 0.2);
+  background: var(--vsplit-active-bg);
 }
 
 .code-editor {
@@ -3302,8 +3302,8 @@ textarea.input {
 .code-context-menu {
   position: fixed;
   z-index: 9999;
-  background: linear-gradient(180deg, #1a1f29 0%, var(--surface-dark-4) 100%);
-  border: 1px solid #3b4252;
+  background: var(--ctx-menu-grad);
+  border: 1px solid var(--ctx-menu-border);
   border-radius: var(--radius-sm);
   box-shadow: 0 10px 24px var(--ink-50);
   padding: var(--gap-4px);
@@ -3319,7 +3319,7 @@ textarea.input {
   background: transparent;
   border: none;
   border-radius: var(--radius-sm);
-  color: #d6dceb;
+  color: var(--ctx-item-fg);
   cursor: pointer;
   text-align: left;
   gap: var(--gap-2px);
@@ -3337,11 +3337,11 @@ textarea.input {
   color: var(--color-rose-300);
 }
 .code-context-menu .ctx-item.ctx-error:hover {
-  background: rgba(220, 38, 38, 0.2);
+  background: var(--ctx-error-hover-bg);
 }
 .code-context-menu .ctx-hint {
   font-size: var(--fs-sm);
-  color: #8b91a3;
+  color: var(--ctx-hint-fg);
   font-weight: var(--fw-normal);
 }
 
@@ -3367,23 +3367,23 @@ textarea.input {
 .cm-host .cm-gutters {
   background: var(--ai-code-head-bg);
   border-right: 1px solid var(--ai-code-border);
-  color: #858585;
+  color: var(--gutters-fg);
 }
 .cm-host .cm-activeLineGutter,
 .cm-host .cm-activeLine {
-  background: rgba(125, 211, 252, 0.06);
+  background: var(--active-line-bg);
 }
 .cm-host .cm-editor.cm-focused { outline: none; }
 .cm-host .cm-selectionBackground,
 .cm-host .cm-content ::selection {
-  background: rgba(125, 211, 252, 0.28) !important;
+  background: var(--sel-soft-bg) !important;
 }
 /* 只显示竖滚动条；横滚动条高度 0（完全隐藏） */
 /* 控制台（Sandcastle 风格） */
 .console-pane {
   flex: 1;
   min-height: 0;
-  background: #0a0c10;
+  background: var(--console-bg);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -3461,12 +3461,12 @@ textarea.input {
   color: var(--level-error-fg);
 }
 .level-warn .output-tag {
-  background: #78350f;
-  color: #fed7aa;
+  background: var(--warn-tag-bg);
+  color: var(--warn-tag-fg);
 }
 .level-info .output-tag {
-  background: #0c4a6e;
-  color: #bae6fd;
+  background: var(--info-tag-bg);
+  color: var(--info-tag-fg);
 }
 .level-log .output-tag {
   background: var(--surface-dark-7);
@@ -3700,7 +3700,7 @@ textarea.input {
 }
 .file-fmt.source-sandbox {
   background: var(--accent-warm-bg);
-  color: #c4b5fd;
+  color: var(--file-sandbox-fg);
 }
 .file-fmt.source-datasource {
   background: var(--warn-bg);
@@ -5250,7 +5250,7 @@ textarea.input {
 .op-dropdown-popup {
   position: fixed;
   z-index: 9999;
-  background: #0d1320 !important;
+  background: var(--popup-bg) !important;
   border: 1px solid var(--primary-500) !important;
   border-radius: var(--radius-sm);
   padding: var(--space-1) 0;
@@ -5311,7 +5311,7 @@ textarea.input {
 .platform-picker-caret {
   margin-left: var(--gap-1);
   transition: transform var(--duration) var(--ease);
-  color: var(--muted, #9aa4b2);
+  color: var(--muted);
 }
 .platform-picker-caret.open {
   transform: rotate(180deg);
@@ -5325,8 +5325,8 @@ textarea.input {
   margin: 0;
   padding: var(--space-1) 0;
   list-style: none;
-  background: #1a2233;
-  border: 1px solid var(--border, #2a3346);
+  background: var(--picker-menu-bg);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   box-shadow: 0 6px 20px var(--ink-45);
   max-height: 260px;
@@ -5340,7 +5340,7 @@ textarea.input {
   padding: var(--space-2) var(--space-3);
   cursor: pointer;
   font-size: var(--fs-base);
-  color: var(--text, #e6e9ef);
+  color: var(--text);
   user-select: none;
 }
 .platform-picker-option:hover {
@@ -5476,7 +5476,7 @@ textarea.input {
   border: 1px solid var(--primary-25);
 }
 .print-export-result.error {
-  background: var(--danger-bg, #7f1d1d);
+  background: var(--danger-bg);
   border-color: var(--danger-border, var(--color-red-700));
   color: var(--level-error-fg);
 }
@@ -5522,7 +5522,7 @@ textarea.input {
 }
 .error-boundary-detail {
   background: var(--surface-1, var(--surface-dark-1));
-  color: var(--text, #e6edf3);
+  color: var(--text);
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   font-size: var(--fs-md);
