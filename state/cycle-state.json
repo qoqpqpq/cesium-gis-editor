@@ -1891,7 +1891,7 @@
   "skipped_reason": null,
   "decision_ref": "state/auto-cycle-decisions.md#用户-2026-11-19-0925-回复",
   "gate_count": 15,
-  "delivered_sha": "947d48f",
+  "delivered_sha": "664cc25",
   "block_reason": "周期161 曾因 GitHub token 失效（R-5202）推送受阻；用户 15:58 提供新有效 PAT 后推送恢复，35facd6..cac8a49 已同步，R-5202 resolved。",
   "ops_recovery": {
     "preview_internal_ok": true,
@@ -1941,7 +1941,7 @@
   "context_compressed": true,
   "push": {
     "status": "pushed",
-    "reason": "cycle-734 补推成功（020d82a..9711684），pending 已清零",
+    "reason": "cycle-744 推送成功（7a4d7e8..664cc25），ls-remote 验证远端=本地 HEAD",
     "risk": "R-5203",
     "pending_count": 0,
     "pending_head": null
