@@ -55,8 +55,6 @@
   --lh-normal: 1.5;  /* 原 line-height:1.5 ×6 */
   --lh-relaxed: 1.6; /* 原 line-height:1.6 ×6 */
   --lh-loose: 1.7;   /* 原 line-height:1.7 ×3 */
-  --lh-155: 1.55;    /* 原 line-height:1.55 ×7（档外值，待归一化） */
-  --lh-185: 1.85;    /* 原 line-height:1.85 ×1（档外值，待归一化） */
   /* ===== 中性色(UR-1 收敛: 取当前实际值, 等值零视觉变化) ===== */
   --color-white: #fff;      /* 原 #fff/#ffffff 同值 */
   --color-black: #000;      /* 原 #000 ×2 */
@@ -1069,7 +1067,7 @@ textarea.input {
 .article-summary {
   color: var(--text-soft);
   font-size: var(--fs-base);
-  line-height: var(--lh-155);
+  line-height: var(--lh-normal);
   min-height: 38px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1317,7 +1315,7 @@ textarea.input {
   margin: 1em 0 0.5em;
 }
 .markdown p {
-  line-height: var(--lh-185);
+  line-height: var(--lh-loose);
 }
 .markdown pre {
   background: var(--ink-40);
@@ -1743,7 +1741,7 @@ textarea.input {
 .ai-scene-desc-body {
   color: var(--text);
   font-size: var(--fs-xl);
-  line-height: var(--lh-155);
+  line-height: var(--lh-normal);
   max-height: 180px;
   overflow-y: auto;
 }
@@ -2027,7 +2025,7 @@ textarea.input {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: var(--space-2) var(--space-10px);
-  line-height: var(--lh-155);
+  line-height: var(--lh-normal);
   font-size: var(--fs-base);
   flex: 1;
   min-width: 0;
@@ -2340,7 +2338,7 @@ textarea.input {
 .ai-msg-text {
   white-space: pre-wrap;
   word-break: break-word;
-  line-height: var(--lh-155);
+  line-height: var(--lh-normal);
 }
 .ai-msg-text.pending {
   opacity: 0.85;
@@ -2387,7 +2385,7 @@ textarea.input {
   margin: 0;
   padding: var(--space-10px) var(--space-3);
   font-size: var(--fs-md);
-  line-height: var(--lh-155);
+  line-height: var(--lh-normal);
   max-height: 360px;
   /* 长代码软换行 + 禁掉横向滚动：窄列里也只纵向滚 */
   overflow-x: hidden;
@@ -2686,7 +2684,7 @@ textarea.input {
   border-collapse: collapse;
   font-family: inherit;
   font-size: var(--fs-md);
-  line-height: var(--lh-155);
+  line-height: var(--lh-normal);
   table-layout: fixed;
 }
 .diff-side {
@@ -2735,7 +2733,7 @@ textarea.input {
   font-family: inherit;
   background: transparent;
   font-size: var(--fs-md);
-  line-height: var(--lh-155);
+  line-height: var(--lh-normal);
   white-space: pre-wrap;
   word-break: break-all;
 }

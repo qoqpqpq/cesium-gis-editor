@@ -1,8 +1,8 @@
 {
-  "current_cycle": 750,
+  "current_cycle": 751,
   "previous_cycle": 327,
   "last_run_status": "completed",
-  "last_run_at": "2026-12-15T01:28:00+08:00",
+  "last_run_at": "2026-12-15T02:22:00+08:00",
   "cycle_started_at": "2026-11-17T08:32:00+08:00",
   "cycle_completed_at": "2026-12-15T01:28:00+08:00",
   "current_round": 2,
@@ -1899,6 +1899,12 @@
       "status": "done",
       "summary": "UR-4 切片1 字号收敛到 token 阶梯（23 处 rem→px token）；回归 172/172；CSS 四件全绿",
       "ts": "2026-12-15T01:28:00+08:00"
+    },
+    {
+      "cycle": 751,
+      "status": "completed",
+      "note": "UR-4 切片2 字重与行高档外值归一化",
+      "at": "2026-12-15T02:22:00+08:00"
     }
   ],
   "rounds_completed": 0,
@@ -1907,11 +1913,7 @@
   "specs_added": 0,
   "merge_note": "merged feat/auto-cycle 远端(58 commit,cycle 22-28主线) + 本地(31 commit,cycle 15-21本会话); history 双方合并按 cycle 去重; 合并策略=merge 远端到本地(用户 2026-11-14 决策)",
   "lock": {
-    "held": false,
-    "cycle": 750,
-    "acquired_at": "2026-12-15T01:28:00+08:00",
-    "released_at": "2026-12-15T01:28:00+08:00",
-    "owner": "auto-cycle"
+    "held": false
   },
   "status": "completed",
   "await_confirm_reason": "等用户对 AI 面板清理（cycle 619）与 UC-5 工具栏紧凑版给出验收结论",
@@ -1971,17 +1973,14 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "cycle 750: UR-4 切片1 字号收敛——.usage-panel/.ai-scene-desc 族 23 处 rem→var(--fs-*) px token，非 token 原始字号 39→1（仅 .md-code em 保留）；回归末轮 172/172（首轮 sandbox-perf-benchmark 负载时序抖动，无 CSS 依赖，R-5204 扩展）；CSS 四件全绿；硬编码 0",
+  "last_cycle_note": "cycle 751: UR-4 切片2 字重与行高核对+档外值归一化——font-weight 71 处使用全 token 化（0 原始）；line-height 档外值 --lh-155/--lh-185 归一化为 --lh-normal/--lh-loose（8 处）+ 移除 2 条无用定义，阶梯净化 6 档；硬编码 0；CSS 四件 9/9+7/7+20/20+6/6；回归 172/172 干净",
   "last_cycle_at": "2026-12-15T01:28:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pushed",
-    "reason": "cycle-749 推送：首轮 3 次失败（R-5203 抖动，Auth failed×2+slow+补推超时）→ 状态提交后第 2 次尝试成功（b7e60c4..2c777f2），ls-remote 验证远端=本地",
-    "risk": "R-5203",
-    "attempts": 6,
-    "pending_count": 0,
-    "pending_head": null
+    "status": "pending",
+    "reason": "待推送 cycle 751",
+    "last_success_head": "ea0f1e2"
   },
   "daily_wrap_last": "2026-12-13",
   "push_recovery": {
@@ -2033,9 +2032,10 @@
   "pending_head": "445aa95",
   "ur4": {
     "status": "in_progress",
-    "slice_done": 1,
     "slices_total": 3,
-    "delivered_at": "2026-12-15T01:28:00+08:00",
-    "note": "切片1 字号使用收敛到 token 阶梯（39→1 处原始值）；剩余 ②字重行高核对 ③字号阶梯复核"
-  }
+    "slice_done": 2,
+    "slices_delivered_at": "2026-12-15T02:22:00+08:00",
+    "note": "切片1 字号收敛(39→1) + 切片2 行高档外值归一化(阶梯净化6档)；剩余 ③字号阶梯收口复核"
+  },
+  "cycle_type": "dev"
 }
