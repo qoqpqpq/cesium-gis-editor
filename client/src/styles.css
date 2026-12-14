@@ -5924,3 +5924,28 @@ textarea.input {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+
+/* ====== UR-3 切片2：按钮族按压态（:active）统一 ======
+ * 沿用代码库既有模式（gis-share-view-btn:active / sandcastle-run-btn:active 的 translateY 族）
+ * 排除已有独立 active 的 4 类（theme-toggle / ai-key-btn / gis-share-view-btn / sandcastle-run-btn）
+ * translateY(1px)：鼠标点击时按钮下沉，与 hover 抬升形成触觉反馈 */
+.btn:active:not(:disabled),
+.btn-link:active:not(:disabled),
+.btn-primary:active:not(:disabled),
+.tool-btn:active:not(:disabled),
+.sandcastle-icon-btn:active:not(:disabled),
+.sandcastle-ai-btn:active:not(:disabled),
+.editor-toolbar-btn:active:not(:disabled),
+.editor-tool-btn:active:not(:disabled),
+.editor-coord-fmt-btn:active:not(:disabled),
+.editor-layer-add-btn:active:not(:disabled),
+.editor-btn-inline:active:not(:disabled),
+.editor-btn-below:active:not(:disabled),
+.editor-btn-fill:active:not(:disabled),
+.file-loader-btn:active:not(:disabled),
+.preset-btn:active:not(:disabled),
+.attr-table-btn:active:not(:disabled),
+.usage-panel-btn:active:not(:disabled),
+.collapse-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
