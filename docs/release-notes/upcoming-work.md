@@ -19,7 +19,9 @@
 统计并迁移硬编码色值到语义 token；产出「颜色/间距/圆角/阴影/字号」token 清单。验收：硬编码色值数量显著下降（目标 −50%+），双主题下无视觉断裂。
 - **UR-2 布局与密度简化**：
 > **UR-2 状态（cycle 745，2026-12-14 19:30）：✅ 已交付** — `index.jsx` **1100 → 247 行**（cycle 139–142 拆分 `useGisPage` + 视觉密度精简）；间距/圆角/阴影/字距 scale 迁移全生效（`css-duplication-audit` A9/A16/A17/A18/A19/A20 全部 PASS）；`index.jsx` 无内联样式重复（唯一 `style={{'--left-w'...}}` 为动态 CSS 变量，合法）；**功能零回归**：回归 172/172、双主题运行时无暗色块（暗 `rgba(31,111,235,0.12)` / 亮 `rgba(79,108,255,0.06)`）。
-- **UR-3 组件视觉统一**：统一按钮/输入/卡片/弹窗/面板的视觉语言（一致内边距、边框、hover/active/focus 态）。验收：同类组件视觉参数一致；双主题各核对。
+- **UR-3 组件视觉统一**：
+> **UR-3 进度（cycle 746，2026-12-14 20:20）· 切片 1 ✅ 按钮族 `:focus-visible` 统一**：新增 1 条分组规则覆盖 **21 个按钮类选择器**（`.btn`/`.tool-btn`/`.sandcastle-run-btn`/`.editor-toolbar-btn` 等），沿用代码库既有模式 `outline: 2px solid var(--primary); outline-offset: 2px`（原先仅 `.theme-toggle`/`.ai-key-btn` 有）；仅键盘聚焦显示，零硬编码；回归 172/172、CSS 四件 9/9+7/7+20/20+6/6、双主题不破。
+> **剩余切片**：② 按钮族 hover 态幅度统一；③ 输入族（`.input`/`.sandcastle-select`/`.ai-platform-select`/`.usage-panel-select`）focus 态统一（`.opacity-slider`/`.col-picker-fields select` 现 `outline:none` 无替代指示）；④ 卡片/弹窗/面板内边距·边框一致。
 - **UR-4 字体与层次**：统一字号阶梯、字重、行高，强化信息层次。验收：字号使用收敛到 token 阶梯。
 
 约束：不改业务逻辑/协议/接口（纯表现层）；每阶段独立提交在 `feat/auto-cycle`；双主题（light/dark）全程不破。

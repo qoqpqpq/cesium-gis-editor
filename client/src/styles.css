@@ -5896,3 +5896,31 @@ textarea.input {
   color: var(--new-feature);
   font-size: var(--fs-xs);
 }
+
+/* ====== UR-3 切片1：按钮族键盘焦点态统一 ======
+ * 沿用既有模式（theme-toggle/ai-key-btn）：outline 2px var(--primary) + 2px offset
+ * 覆盖全部按钮类选择器；:focus-visible 保证仅键盘聚焦时显示（鼠标点击不闪框） */
+.ai-key-btn:focus-visible,
+.attr-table-btn:focus-visible,
+.btn:focus-visible,
+.btn-link:focus-visible,
+.btn-primary:focus-visible,
+.collapse-btn:focus-visible,
+.editor-btn-inline:focus-visible,
+.editor-btn-below:focus-visible,
+.editor-btn-fill:focus-visible,
+.editor-coord-fmt-btn:focus-visible,
+.editor-layer-add-btn:focus-visible,
+.editor-toolbar-btn:focus-visible,
+.editor-tool-btn:focus-visible,
+.file-loader-btn:focus-visible,
+.gis-share-view-btn:focus-visible,
+.preset-btn:focus-visible,
+.sandcastle-ai-btn:focus-visible,
+.sandcastle-icon-btn:focus-visible,
+.sandcastle-run-btn:focus-visible,
+.tool-btn:focus-visible,
+.usage-panel-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
