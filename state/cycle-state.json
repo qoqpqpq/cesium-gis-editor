@@ -1913,7 +1913,9 @@
   "specs_added": 0,
   "merge_note": "merged feat/auto-cycle 远端(58 commit,cycle 22-28主线) + 本地(31 commit,cycle 15-21本会话); history 双方合并按 cycle 去重; 合并策略=merge 远端到本地(用户 2026-11-14 决策)",
   "lock": {
-    "held": false
+    "held": false,
+    "cycle": 751,
+    "released_at": "2026-12-15T02:22:00+08:00"
   },
   "status": "completed",
   "await_confirm_reason": "等用户对 AI 面板清理（cycle 619）与 UC-5 工具栏紧凑版给出验收结论",
@@ -1978,9 +1980,12 @@
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pending",
-    "reason": "待推送 cycle 751",
-    "last_success_head": "ea0f1e2"
+    "status": "pushed",
+    "cycle": 751,
+    "head": "471ac6e",
+    "verified": "remote==local",
+    "risk": "R-5203",
+    "attempts": 1
   },
   "daily_wrap_last": "2026-12-13",
   "push_recovery": {
