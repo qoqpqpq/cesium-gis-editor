@@ -1,13 +1,13 @@
 {
-  "current_cycle": 743,
+  "current_cycle": 744,
   "previous_cycle": 327,
   "last_run_status": "completed",
-  "last_run_at": "2026-12-14T17:42:00+08:00",
+  "last_run_at": "2026-12-14T19:10:00+08:00",
   "cycle_started_at": "2026-11-17T08:32:00+08:00",
-  "cycle_completed_at": "2026-11-27T15:20:00+08:00",
+  "cycle_completed_at": "2026-12-14T19:10:00+08:00",
   "current_round": 2,
   "round_status": "completed",
-  "round_completed_at": "2026-10-17T23:45:00+08:00",
+  "round_completed_at": "2026-12-14T19:10:00+08:00",
   "round_summary": "Cycle 28 R2: sqlitePragmas.js 边界深度测试 (73 PASS)",
   "model": "sensenova-6.8-flash-lite",
   "branch": "feat/auto-cycle",
@@ -1857,6 +1857,12 @@
       "status": "done",
       "summary": "UR-1 颜色收敛 −92.4%（66→5），回归172/172",
       "ts": "2026-12-14T17:42:00+08:00"
+    },
+    {
+      "cycle": 744,
+      "status": "done",
+      "summary": "UR-1 颜色收敛收尾：styles.css 硬编码 66→0（−100%）；修复 UR-1 token 孤立块（cycle743 起落在暗色 :root 外→移入 :root）+ 55 token 补亮覆写；双主题运行时验证；回归 172/172",
+      "ts": "2026-12-14T19:10:00+08:00"
     }
   ],
   "rounds_completed": 0,
@@ -1929,8 +1935,8 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "cycle 743: UR-1 颜色收敛——styles.css 硬编码色值 66→5（−92.4%），新增~48语义token；回归172/172，CSS三件全绿，双主题一致。",
-  "last_cycle_at": "2026-12-14T17:42:00+08:00",
+  "last_cycle_note": "cycle 744: UR-1 收尾——styles.css 硬编码色值 66→0（−100%）；修复 UR-1 token 孤立块（落在暗色 :root 外被浏览器丢弃→移入 :root）+ 55 token 补亮主题覆写；双主题运行时验证（暗=rgba(31,111,235,.12) 极光、亮=rgba(79,108,255,.06) 极光、console/ctx/popup 无暗色块）；回归 172/172、CSS 四件 9/9+7/7+20/20+6/6",
+  "last_cycle_at": "2026-12-14T19:10:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
@@ -1969,8 +1975,8 @@
   "ur1": {
     "started": "2026-12-14T17:42:00+08:00",
     "hardcoded_before": 66,
-    "hardcoded_after": 5,
-    "reduction_pct": 92.4,
-    "status": "major_delivered"
+    "hardcoded_after": 0,
+    "reduction_pct": 100.0,
+    "status": "delivered"
   }
 }

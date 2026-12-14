@@ -199,10 +199,7 @@ body {
     -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 1200px 700px at 18% 10%, rgba(31, 111, 235, 0.12), transparent 60%),
-    radial-gradient(ellipse 900px 600px at 88% 25%, rgba(34, 211, 238, 0.08), transparent 55%),
-    radial-gradient(ellipse 1100px 800px at 50% 100%, rgba(47, 129, 247, 0.08), transparent 60%);
+  background-image: var(--bg-aurora-dark);
   background-attachment: fixed;
   background-repeat: no-repeat;
   background-size: 100% 100%;
@@ -216,8 +213,8 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at 30% 80%, rgba(90, 209, 255, 0.06), transparent 40%),
-    radial-gradient(circle at 80% 90%, rgba(196, 163, 255, 0.05), transparent 45%);
+    radial-gradient(circle at 30% 80%, var(--bg-glow-cyan), transparent 40%),
+    radial-gradient(circle at 80% 90%, var(--bg-glow-violet), transparent 45%);
   pointer-events: none;
   z-index: 0;
 }

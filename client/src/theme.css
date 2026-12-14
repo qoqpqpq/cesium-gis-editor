@@ -198,13 +198,7 @@
   --ink-55: rgba(0, 0, 0, 0.55);
   --ink-60: rgba(0, 0, 0, 0.6);
   --ink-70: rgba(0, 0, 0, 0.7);
-}
 
-/* ===== 亮主题覆盖 =====
- * 只在这里新增亮色,不动原 :root 的暗色.
- * 原 styles.css 的 :root 变量仍然是"dark 默认值",
- * 这里显式[data-theme="light"]覆写一次即可.
- */
   /* UR-1 颜色收敛（cycle 743）：AI 面板 / 代码编辑器 / 控制台 / 覆盖图等深色组件的语义 token。
      这些组件双主题下恒为深色，故只在暗色 :root 定义；不写亮主题覆盖。 */
   --splitter-hover: #2a3140;
@@ -259,6 +253,18 @@
   --pal-3: rgb(80, 220, 120);
   --pal-4: rgb(250, 220, 80);
   --pal-5: rgb(240, 80, 60);
+  --bg-aurora-dark: radial-gradient(ellipse 1200px 700px at 18% 10%, rgba(31, 111, 235, 0.12), transparent 60%),
+    radial-gradient(ellipse 900px 600px at 88% 25%, rgba(34, 211, 238, 0.08), transparent 55%),
+    radial-gradient(ellipse 1100px 800px at 50% 100%, rgba(47, 129, 247, 0.08), transparent 60%);
+  --bg-glow-cyan: rgba(90, 209, 255, 0.06);
+  --bg-glow-violet: rgba(196, 163, 255, 0.05);
+}
+
+/* ===== 亮主题覆盖 =====
+ * 只在这里新增亮色,不动原 :root 的暗色.
+ * 原 styles.css 的 :root 变量仍然是"dark 默认值",
+ * 这里显式[data-theme="light"]覆写一次即可.
+ */
 :root[data-theme="light"] {
   color-scheme: light;
 
@@ -429,6 +435,65 @@
   --ink-55: rgba(15, 23, 42, 0.55);
   --ink-60: rgba(15, 23, 42, 0.6);
   --ink-70: rgba(15, 23, 42, 0.7);
+
+  /* UR-1 亮主题覆写（cycle 744）：暗定义且被使用的 token → 亮等效值 */
+  --splitter-hover: rgba(15, 23, 42, 0.12);
+  --glow-ok: rgba(22, 163, 74, 0.18);
+  --glow-warn: rgba(217, 119, 6, 0.18);
+  --glow-info: rgba(8, 145, 178, 0.18);
+  --glow-error: rgba(220, 38, 38, 0.18);
+  --ai-tag-fg: #4338ca;
+  --diff-side-fg: #64748b;
+  --md-heading-fg: #0f172a;
+  --md-code-bg: rgba(125, 211, 252, 0.25);
+  --ai-bold-fg: #b45309;
+  --btn-warn-grad: linear-gradient(135deg, #f59e0b, #ea580c);
+  --modal-warn-bg: rgba(245, 158, 11, 0.12);
+  --modal-warn-border: rgba(245, 158, 11, 0.4);
+  --asis-warn-bg: rgba(245, 158, 11, 0.06);
+  --asis-warn-border: rgba(245, 158, 11, 0.5);
+  --run-green-grad: linear-gradient(180deg, var(--color-green-flat) 0%, #27ae60 100%);
+  --run-green-grad-hover: linear-gradient(180deg, #58d68d 0%, var(--color-green-flat) 100%);
+  --run-green-border: #229954;
+  --run-green-glow: rgba(46, 204, 113, 0.3);
+  --run-green-glow-strong: rgba(46, 204, 113, 0.45);
+  --run-disabled-bg: #e2e8f0;
+  --select-hover-border: rgba(15, 23, 42, 0.2);
+  --vsplit-hover-bg: rgba(94, 234, 212, 0.1);
+  --vsplit-active-bg: rgba(94, 234, 212, 0.2);
+  --ctx-menu-grad: linear-gradient(180deg, #ffffff 0%, #f1f4f9 100%);
+  --ctx-menu-border: rgba(15, 23, 42, 0.14);
+  --ctx-item-fg: #0f172a;
+  --ctx-error-hover-bg: rgba(220, 38, 38, 0.2);
+  --ctx-hint-fg: #64748b;
+  --gutters-fg: #94a3b8;
+  --active-line-bg: rgba(79, 108, 255, 0.06);
+  --sel-soft-bg: rgba(79, 108, 255, 0.16);
+  --console-bg: #f5f7fb;
+  --warn-tag-bg: #fef3c7;
+  --warn-tag-fg: #92400e;
+  --info-tag-bg: #e0f2fe;
+  --info-tag-fg: #075985;
+  --file-sandbox-fg: #7c3aed;
+  --popup-bg: #ffffff;
+  --picker-menu-bg: #f8fafc;
+  --hero-ring-cyan: rgba(8, 145, 178, 0.35);
+  --hero-ring-violet: rgba(168, 85, 247, 0.35);
+  --hero-title-grad: linear-gradient(90deg, #0f172a 30%, var(--text-soft));
+  --article-cover-grad: linear-gradient(135deg, #dbeafe, #c7d2fe);
+  --article-cover-shade: linear-gradient(to bottom, transparent 50%, rgba(15, 23, 42, 0.18) 100%);
+  --work-cover-grad: linear-gradient(135deg, #dbeafe, #cffafe);
+  --work-cover-shade: linear-gradient(to bottom, transparent 40%, rgba(15, 23, 42, 0.15) 100%);
+  --pal-1: rgb(40, 110, 250);
+  --pal-2: rgb(60, 200, 240);
+  --pal-3: rgb(80, 220, 120);
+  --pal-4: rgb(250, 220, 80);
+  --pal-5: rgb(240, 80, 60);
+  --bg-aurora-dark: radial-gradient(ellipse 1200px 700px at 18% 10%, rgba(79, 108, 255, 0.06), transparent 60%),
+    radial-gradient(ellipse 900px 600px at 88% 25%, rgba(8, 145, 178, 0.05), transparent 55%),
+    radial-gradient(ellipse 1100px 800px at 50% 100%, rgba(168, 85, 247, 0.04), transparent 60%);
+  --bg-glow-cyan: rgba(79, 108, 255, 0.06);
+  --bg-glow-violet: rgba(168, 85, 247, 0.05);
 }
 
 /* ===== 暗主题显式声明(可选,等价于"无 data-theme 或 data-theme=dark") =====
