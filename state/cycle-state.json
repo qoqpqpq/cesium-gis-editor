@@ -2,7 +2,7 @@
   "current_cycle": 749,
   "previous_cycle": 327,
   "last_run_status": "completed",
-  "last_run_at": "2026-12-14T23:28:00+08:00",
+  "last_run_at": "2026-12-15T00:20:00+08:00",
   "cycle_started_at": "2026-11-17T08:32:00+08:00",
   "cycle_completed_at": "2026-12-14T23:28:00+08:00",
   "current_round": 2,
@@ -1903,8 +1903,8 @@
   "lock": {
     "held": false,
     "cycle": 749,
-    "acquired_at": "2026-12-14T23:10:00+08:00",
-    "released_at": "2026-12-14T23:38:00+08:00",
+    "acquired_at": "2026-12-15T00:20:00+08:00",
+    "released_at": "2026-12-15T00:20:00+08:00",
     "owner": "auto-cycle"
   },
   "status": "completed",
@@ -1965,7 +1965,7 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "cycle 749: UR-3 切片4 editor 覆盖层族 border·radius 统一（.editor-modal white-10/radius-10 → white-12/radius-md 对齐 .editor-popup）+ UR-3 收尾结案（5 族 token 化一致、双主题不破、回归 172/172、硬编码 0）；下一轮推进 UR-4 字体与层次",
+  "last_cycle_note": "每日归档轮（2026-12-14 收尾）：daily-2026-12-14.md 落盘，覆盖 737-749；UR-1/2/3 结案；R-5203/5204 记录；下一轮 cycle 750 推进 UR-4",
   "last_cycle_at": "2026-12-14T23:28:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
@@ -1988,9 +1988,11 @@
   },
   "last_cycle_type": "dev",
   "daily_wrap": {
-    "date": "2026-12-02",
-    "cycles": "446-453",
-    "doc": "docs/cycles/daily-2026-12-02.md"
+    "date": "2026-12-14",
+    "cycles": "737-749",
+    "doc": "docs/cycles/daily-2026-12-14.md",
+    "ts": "2026-12-15T00:20:00+08:00",
+    "summary": "UR-1 66→0(-100%) + UR-2 结案 + UR-3 结案（4 切片）；用户拍板两项结案 + emoji→SVG；R-5203 延续、R-5204 新增"
   },
   "bugs_open": 0,
   "tls": {
