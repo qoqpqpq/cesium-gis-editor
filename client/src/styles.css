@@ -4070,8 +4070,8 @@ textarea.input {
 .editor-modal {
   background: var(--panel-bg, var(--surface-dark-7));
   color: var(--text, var(--color-slate-100));
-  border: 1px solid var(--white-10);
-  border-radius: var(--radius-10);
+  border: 1px solid var(--white-12);
+  border-radius: var(--radius-md);
   width: 360px;
   max-width: 90vw;
   box-shadow: 0 12px 36px var(--ink-40);

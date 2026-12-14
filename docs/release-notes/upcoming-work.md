@@ -20,10 +20,9 @@
 - **UR-2 布局与密度简化**：
 > **UR-2 状态（cycle 745，2026-12-14 19:30）：✅ 已交付** — `index.jsx` **1100 → 247 行**（cycle 139–142 拆分 `useGisPage` + 视觉密度精简）；间距/圆角/阴影/字距 scale 迁移全生效（`css-duplication-audit` A9/A16/A17/A18/A19/A20 全部 PASS）；`index.jsx` 无内联样式重复（唯一 `style={{'--left-w'...}}` 为动态 CSS 变量，合法）；**功能零回归**：回归 172/172、双主题运行时无暗色块（暗 `rgba(31,111,235,0.12)` / 亮 `rgba(79,108,255,0.06)`）。
 - **UR-3 组件视觉统一**：
-> **UR-3 进度（cycle 748，2026-12-14 22:32）· 切片 3 ✅ 输入/下拉族 `:focus` 边框色统一**：5 处 focus 规则从 `var(--primary-70)`×3/`var(--indigo-40)`×1/`var(--primary-30)`×1 统一为 `var(--primary)`（`.col-picker-fields`/`.attr-add-field-bar`/`.print-export-row`/`.query-builder-rule`/`.analysis-row`）；零硬编码、双主题不破；回归末轮 172/172（首两轮 171/172 为 rrf 间歇浮点/时序抖动，无 CSS 依赖，非本轮引入）；CSS 四件 9/9+7/7+20/20+6/6。
-> **UR-3 切片 2 ✅（cycle 747）**：按钮族 `:active` 按压态统一（18 选择器 `transform: translateY(1px)`）。
-> **UR-3 切片 1 ✅（cycle 746）**：按钮族 `:focus-visible` 统一（21 选择器 `outline: 2px solid var(--primary); outline-offset: 2px`）。
-> **剩余切片**：④ 卡片/弹窗/面板/弹窗最终核验结案（卡片/面板已确认 token 化；核验弹窗族 `.ctx-popup`/`.editor-popup-*` 后收口结案）。
+> **UR-3 状态（cycle 749，2026-12-14 23:26）：✅ 已交付** — 按钮/输入/卡片/弹窗/面板 **5 族** padding·border·radius·hover/active/focus 态全部 token 化且同类一致；双主题（dark/light）不破（`--primary`/`--white-12`/`--radius-md` 双主题均定义）；功能零回归（172/172）；硬编码 **0**（UR-1 不回退）。CSS 四件 9/9+7/7+20/20+6/6。
+> 4 切片：① 按钮族 `:focus-visible` 统一（21 选择器 outline 2px var(--primary)，cycle 746）；② 按钮族 `:active` 按压态统一（18 选择器 translateY(1px)，cycle 747）；③ 输入/下拉族 `:focus` 边框色统一（5 处 → var(--primary)，cycle 748）；④ editor 覆盖层族（`.editor-popup`/`.editor-modal`）border·radius 统一（white-12/radius-md）+ 全族 token 化核验（cycle 749）。
+> 备注：卡片/面板族（`.card`/`.usage-panel`）已确认 token 化一致；`--gap-*` 作 padding 为代码库既有模式（37 处，`--space-20px` 不存在，属 UR-2 范围已结案）不动。
 - **UR-4 字体与层次**：统一字号阶梯、字重、行高，强化信息层次。验收：字号使用收敛到 token 阶梯。
 
 约束：不改业务逻辑/协议/接口（纯表现层）；每阶段独立提交在 `feat/auto-cycle`；双主题（light/dark）全程不破。
