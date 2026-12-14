@@ -2000,6 +2000,11 @@ textarea.input {
   color: var(--accent);
   margin-bottom: var(--gap-6px);
 }
+.ai-icon {
+  display: inline-block;
+  vertical-align: -0.125em;
+  flex: none;
+}
 
 .ai-msg {
   display: flex;

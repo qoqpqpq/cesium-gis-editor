@@ -1,8 +1,8 @@
 {
-  "current_cycle": 741,
+  "current_cycle": 742,
   "previous_cycle": 327,
-  "last_run_status": "skipped",
-  "last_run_at": "2026-12-14T16:10:00+08:00",
+  "last_run_status": "completed",
+  "last_run_at": "2026-12-14T17:12:00+08:00",
   "cycle_started_at": "2026-11-17T08:32:00+08:00",
   "cycle_completed_at": "2026-11-27T15:20:00+08:00",
   "current_round": 2,
@@ -1845,6 +1845,12 @@
       "status": "skipped",
       "summary": "await_confirm：UC-5+AI 面板清理未验收；无 P0/P1；守卫全绿",
       "ts": "2026-12-14T16:10:00+08:00"
+    },
+    {
+      "cycle": 742,
+      "status": "done",
+      "summary": "验收结案+AI面板emoji全转SVG；回归172/172",
+      "ts": "2026-12-14T17:12:00+08:00"
     }
   ],
   "rounds_completed": 0,
@@ -1859,7 +1865,7 @@
     "released_at": "2026-12-09T14:12:00+08:00",
     "owner": "auto-cycle"
   },
-  "status": "await_confirm",
+  "status": "completed",
   "await_confirm_reason": "等用户对 AI 面板清理（cycle 619）与 UC-5 工具栏紧凑版给出验收结论",
   "skip_reason": "UC-5 工具栏紧凑版 + cycle 619 AI 面板清理均未验收；进度池顶部仅 UI-REFACTOR(P2)，无 P0/P1；TD-3301/R5/R6 搁置（叠加变更会干扰视觉验收）。仅跑守卫。",
   "task": "UR-2 接口收尾：裁剪 useGisPage() 解构 68→45",
@@ -1888,7 +1894,7 @@
     "ingress_resolved_at": "2026-11-27T14:44:00+08:00",
     "ingress_evidence": "https://129.204.202.173:5175/ -> HTTP 200 2231B (3/3)"
   },
-  "consecutive_skips": 126,
+  "consecutive_skips": 0,
   "user_decisions": {
     "recorded_at": "2026-11-27T11:05:00+08:00",
     "ingress_allow": {
@@ -1917,8 +1923,8 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "cycle 741: SKIPPED（await_confirm 第126轮）。守卫全绿（双服务/5175=200/3001=200/TLS Dec 12 23:32→Dec 19 15:32 GMT）。无源码改动。",
-  "last_cycle_at": "2026-12-14T16:10:00+08:00",
+  "last_cycle_note": "cycle 742: 用户验收结案（UC-5 + cycle 619，解除126轮await_confirm）；AI面板全部tofu风险emoji转内联SVG。回归172/172，CSS三件全绿。",
+  "last_cycle_at": "2026-12-14T17:12:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
@@ -1937,7 +1943,7 @@
     "result": "pushed",
     "remote_head": "34bc010"
   },
-  "last_cycle_type": "await_confirm",
+  "last_cycle_type": "dev",
   "daily_wrap": {
     "date": "2026-12-02",
     "cycles": "446-453",
@@ -1948,5 +1954,10 @@
     "notBefore": "2026-12-12T23:32:27Z",
     "notAfter": "2026-12-19T15:32:26Z",
     "note": "03:00 reload 拾取新证书（替代 Dec 9→Dec 16），无紧迫性"
+  },
+  "acceptance": {
+    "uc5": "closed",
+    "cycle619": "closed",
+    "closed_at": "2026-12-14T17:12:00+08:00"
   }
 }
