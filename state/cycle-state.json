@@ -1,8 +1,8 @@
 {
-  "current_cycle": 776,
+  "current_cycle": 777,
   "previous_cycle": 327,
   "last_run_status": "skipped",
-  "last_run_at": "2026-12-16T03:14:00+08:00",
+  "last_run_at": "2026-12-16T04:14:00+08:00",
   "cycle_started_at": "2026-11-17T08:32:00+08:00",
   "cycle_completed_at": "2026-12-15T01:28:00+08:00",
   "current_round": 2,
@@ -2055,6 +2055,12 @@
       "status": "skipped",
       "note": "活动池无剩余可执行项；服务全绿、外部 5175 HTTP 200、TLS 至 Dec 19",
       "at": "2026-12-16T03:14:00+08:00"
+    },
+    {
+      "cycle": 777,
+      "status": "skipped",
+      "note": "活动池无剩余可执行项；服务全绿、外部 5175 HTTP 200、TLS 至 Dec 19",
+      "at": "2026-12-16T04:14:00+08:00"
     }
   ],
   "rounds_completed": 0,
@@ -2094,7 +2100,7 @@
     "ingress_resolved_at": "2026-11-27T14:44:00+08:00",
     "ingress_evidence": "https://129.204.202.173:5175/ -> HTTP 200 2231B (3/3)"
   },
-  "consecutive_skips": 3,
+  "consecutive_skips": 4,
   "user_decisions": {
     "recorded_at": "2026-11-27T11:05:00+08:00",
     "ingress_allow": {
@@ -2123,15 +2129,15 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "cycle 776: skipped（连续第3轮）——活动池无剩余可执行项（UR-1~4 全交付；UC-5/619 结案；无 P0/P1 待办）。健康观测：全绿；内部 3001/5175=200/2231B；外部 5175=200/2231B；TLS Dec 12→Dec 19 15:32 GMT（剩余 ~3.8 天，不紧急）。不改业务代码。",
+  "last_cycle_note": "cycle 777: skipped（连续第4轮）——活动池无剩余可执行项（UR-1~4 全交付；UC-5/619 结案；无 P0/P1 待办）。健康观测：全绿；内部 3001/5175=200/2231B；外部 5175=200/2231B；TLS Dec 12→Dec 19 15:32 GMT（剩余 ~3.8 天，不紧急）。不改业务代码。",
   "last_cycle_at": "2026-12-15T01:28:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
     "status": "pushed",
-    "head": "ff0b7fa",
-    "note": "cycle 775 已落地 ff0b7fa",
-    "at": "2026-12-16T03:14:00+08:00"
+    "head": "4e14680",
+    "note": "cycle 776 已落地 4e14680",
+    "at": "2026-12-16T04:14:00+08:00"
   },
   "daily_wrap_last": "2026-12-15",
   "push_recovery": {
