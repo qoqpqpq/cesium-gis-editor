@@ -2110,12 +2110,10 @@
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "blocked",
-    "reason": "R-5203 网络慢速：3 次推送 Operation too slow（RC=128），远端=2f1c7fa，本地=ec6cb0a；待下轮重推",
-    "attempts": 3,
-    "remote_head": "2f1c7fa",
-    "local_head": "ec6cb0a",
-    "at": "2026-12-16T00:21:00+08:00"
+    "status": "pushed",
+    "head": "6e58e3d",
+    "note": "cycle 773 每日归档单次宽松重推成功（2f1c7fa..6e58e3d），远端==本地",
+    "at": "2026-12-16T01:11:00+08:00"
   },
   "daily_wrap_last": "2026-12-15",
   "push_recovery": {
