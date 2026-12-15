@@ -2055,7 +2055,7 @@
   "decision_recorded_at": "2026-11-17T13:20:00+08:00",
   "current_item": "OBS-3281 自然语言栏未识别→发给AI助手兜底按钮（用户15:07拍板）",
   "awaiting": "AI 面板清理验收（cycle 619）+ UC-5 工具栏紧凑版",
-  "note": "周期328（15:27 追加）：OBS-3282 修复 —— 公网 AI 助手 500 根因=服务端 CORS 白名单缺公网 origin。gis-node.service 加 ALLOWED_ORIGINS=https://129.204.202.173:5175,... 并重启，agent 请求 500→400（正常守卫「未提供 AI Key」）。下一步：用户配置 deepseek 会话 Key。OBS-3281 已结案；R-3002 保持结案。",
+  "note": "cycle 773 每日归档：推送阻塞（R-5203 网络慢速），本地 ec6cb0a 待下轮重推",
   "public_preview_url": "https://129.204.202.173:5175/",
   "context_compacted": true,
   "skipped_reason": null,
@@ -2110,9 +2110,12 @@
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pending",
-    "reason": "待推送 cycle 773 每日归档",
-    "last_success_head": "2f1c7fa"
+    "status": "blocked",
+    "reason": "R-5203 网络慢速：3 次推送 Operation too slow（RC=128），远端=2f1c7fa，本地=ec6cb0a；待下轮重推",
+    "attempts": 3,
+    "remote_head": "2f1c7fa",
+    "local_head": "ec6cb0a",
+    "at": "2026-12-16T00:21:00+08:00"
   },
   "daily_wrap_last": "2026-12-15",
   "push_recovery": {
