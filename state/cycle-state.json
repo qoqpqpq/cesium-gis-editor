@@ -2290,9 +2290,9 @@
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pushed",
-    "head": "06b07d3",
-    "note": "cycle 802 已落地 06b07d3",
+    "status": "failed",
+    "head": "cc32789",
+    "note": "cycle 803 本地提交未推送：GitHub 网络不可达（timeout/GnuTLS/无法连443），3 次尝试均失败，重试预算用尽；远端仍 06b07d3，无分叉",
     "at": "2026-12-17T06:14:00+08:00"
   },
   "daily_wrap_last": "2026-12-16",
