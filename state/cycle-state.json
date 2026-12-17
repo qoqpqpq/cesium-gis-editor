@@ -1,8 +1,8 @@
 {
-  "current_cycle": 820,
+  "current_cycle": 821,
   "previous_cycle": 327,
-  "last_run_status": "skipped",
-  "last_run_at": "2026-12-17T23:14:00+08:00",
+  "last_run_status": "completed",
+  "last_run_at": "2026-12-18T00:16:00+08:00",
   "cycle_started_at": "2026-11-17T08:32:00+08:00",
   "cycle_completed_at": "2026-12-15T01:28:00+08:00",
   "current_round": 2,
@@ -2319,6 +2319,12 @@
       "status": "skipped",
       "note": "活动池无剩余可执行项；服务全绿、外部 5175 HTTP 200、TLS 至 Dec 22 23:53 GMT、远端==本地 00c7ada；Dec 17 最后工作轮，下一轮 821 为每日归档",
       "at": "2026-12-17T23:14:00+08:00"
+    },
+    {
+      "cycle": 821,
+      "status": "daily_wrap",
+      "note": "每日归档 Dec 17（798–820 全部 skipped）至 daily-2026-12-17.md；健康全绿；R-5203 4/23 抖动、cycle 803 自愈补推",
+      "at": "2026-12-18T00:16:00+08:00"
     }
   ],
   "rounds_completed": 0,
@@ -2329,7 +2335,7 @@
   "lock": {
     "held": false
   },
-  "status": "skipped",
+  "status": "completed",
   "await_confirm_reason": "等用户对 AI 面板清理（cycle 619）与 UC-5 工具栏紧凑版给出验收结论",
   "skip_reason": "UC-5 工具栏紧凑版 + cycle 619 AI 面板清理均未验收；进度池顶部仅 UI-REFACTOR(P2)，无 P0/P1；TD-3301/R5/R6 搁置（叠加变更会干扰视觉验收）。仅跑守卫。",
   "task": "UR-2 接口收尾：裁剪 useGisPage() 解构 68→45",
@@ -2387,17 +2393,17 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "cycle 820: skipped（连续第46轮；Dec 17 最后一个工作轮）——活动池无剩余可执行项（UR-1~4 全交付；UC-5/619 结案；无 P0/P1 待办）。健康观测：全绿；内部 3001/5175=200/2231B；外部 5175=200/2231B；TLS 续期至 Dec 22 23:53 GMT（剩余 ~5.0 天，不紧迫）；远端==本地 00c7ada。不改业务代码。下一轮 cycle 821（Dec 18 00:10）为每日归档轮：归档 798–820 至 docs/cycles/daily-2026-12-17.md。",
+  "last_cycle_note": "cycle 821（Dec 18 00:10）= 每日归档轮 §4：归档 Dec 17 全天周期 798–820（23 轮全部 SKIPPED）至 docs/cycles/daily-2026-12-17.md。健康全绿；TLS 续期后 Dec 16 07:53→Dec 22 23:53 GMT（剩余 ~5.0 天）；R-5203 当日 4/23 轮瞬时抖动（798/803/811/814），cycle 803 全推送失败后 ~6 分钟自愈并补推、状态已校正；存储 69%，无临时产物、无 >5M 非白名单、无 >30 天待归档。不改业务代码。",
   "last_cycle_at": "2026-12-15T01:28:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pushed",
-    "head": "00c7ada",
-    "note": "cycle 819 已落地 00c7ada",
-    "at": "2026-12-17T23:14:00+08:00"
+    "status": "pending",
+    "head": "",
+    "note": "cycle 821 归档轮：待提交后推送并复验",
+    "at": "2026-12-18T00:16:00+08:00"
   },
-  "daily_wrap_last": "2026-12-16",
+  "daily_wrap_last": "2026-12-17",
   "push_recovery": {
     "cycle": 445,
     "at": "2026-12-02T16:20:00+08:00",
@@ -2408,13 +2414,13 @@
   },
   "last_cycle_type": "dev",
   "daily_wrap": {
-    "date": "2026-12-16",
-    "cycles": "774-796",
+    "date": "2026-12-17",
+    "cycles": "798-820",
     "delivered": [],
-    "skipped": 774,
+    "skipped": 798,
     "archive": 0,
     "archive_to": "docs/cycles/archive/",
-    "note": "全部 skipped×23，无代码变更；健康全绿；R-5203 高频观察；Dec15 周期审计 750-772 仍在顶层（<30天，无需归档）"
+    "note": "全部 skipped×23，无代码变更；健康全绿；R-5203 4/23 轮瞬时抖动（798/803/811/814），cycle 803 全推送失败后 ~6 分钟自愈补推、状态已校正"
   },
   "bugs_open": 0,
   "tls": {
@@ -2454,7 +2460,7 @@
     "slices_delivered_at": "2026-12-15T03:22:00+08:00",
     "note": "UR-4 结案：切片1 字号收敛(39→1) + 切片2 字重行高档外值归一化(净化6档) + 切片3 JSX 内联字号/字重 token 化(0残留)；验收全达成"
   },
-  "cycle_type": "skipped",
+  "cycle_type": "daily_wrap",
   "ui_refactor": {
     "status": "completed",
     "ur1": "delivered",
