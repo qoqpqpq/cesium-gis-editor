@@ -14,7 +14,13 @@
 | 内部 `:3001` / `:5175`（真实 Host） | HTTP **200 / 2231B** |
 | 外部 `:5175`（公网入站，R-3002 已结案） | HTTP **200 / 2231B** |
 | TLS 证书 | 已续期（cycle 872 记录）：`notBefore=Dec 19 15:13:55 GMT`、`notAfter=Dec 26 07:13:54 GMT`（剩余 **~5.7 天**，不紧迫） |
-| 远端确认 | `feat/auto-cycle` == `af77de8`（cycle 915 已落地，无悬空本地提交） |
+| 远端确认 | 勘察 `feat/auto-cycle` == `af77de8`（cycle 915 已落地，无悬空本地提交）；**本轮落地 `cdf31bc`** |
+
+### R-5203 再现（本轮推送，预算内自愈）
+- 推送**尝试 1 失败**：`Operation too slow. Less than 1 bytes/sec transferred the last 90 seconds`（RC=128，`http.lowSpeedTime=90` 触发）
+- 推送**尝试 2 失败**：`GnuTLS recv error (-110): The TLS connection was non-properly terminated`（RC=128，25s 退避后）
+- **尝试 3 成功**：`af77de8..cdf31bc`（40s 退避后）；复验 `ls-remote` 第 1 次即达 `cdf31bc`。
+- **属重试预算内的最后一次尝试成功**（手册允许最多 2 次退避重试），远端==本地、无分叉、无提交丢失。
 
 ## 状态
 - `state/cycle-state.json`：`current_cycle=916`、`status=skipped`、`consecutive_skips=23`、锁已释放、`push.head` 修正为 `af77de8`。
