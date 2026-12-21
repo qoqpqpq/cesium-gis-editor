@@ -2878,6 +2878,13 @@
       "status": "skipped",
       "note": "活动池无剩余可执行项；服务全绿、外部 5175 HTTP 200、TLS 至 Dec 26 07:13 GMT、远端==本地 f80a198",
       "at": "2026-12-21T19:14:00+08:00"
+    },
+    {
+      "cycle": 912,
+      "status": "skipped",
+      "push": "failed",
+      "note": "活动池无剩余可执行项；服务全绿、外部 5175 HTTP 200、TLS 至 Dec 26 07:13 GMT；推送 3 次全失败（GnuTLS -110 ×2 + timeout），远端未动 f80a198、本地 827a6cb 未推送、无分叉；停止循环重试待下轮",
+      "at": "2026-12-21T19:22:00+08:00"
     }
   ],
   "rounds_completed": 0,
@@ -2946,15 +2953,16 @@
   ],
   "delivered_item": "TD-5201",
   "delivered_evidence": "build ok；headless .nl-bar=0/.ai-chip=0/chatBox=true/cardH=59/ai=run=23；172/172+9/9+7/7+20/20",
-  "last_cycle_note": "cycle 912: skipped（Dec 21 连续第19轮）——活动池无剩余可执行项（UR-1~4 全交付；UC-5/619 结案；无 P0/P1 待办）。健康观测：全绿；内部 3001/5175=200/2231B；外部 5175=200/2231B；TLS 已续期至 Dec 26 07:13 GMT（剩余 ~5.7 天，不紧迫）；远端==本地 f80a198。不改业务代码。",
+  "last_cycle_note": "cycle 912: skipped（Dec 21 连续第19轮）——活动池无剩余可执行项（UR-1~4 全交付；UC-5/619 结案；无 P0/P1 待办）。健康观测：全绿；内部 3001/5175=200/2231B；外部 5175=200/2231B；TLS 证书 Dec 26 07:13 GMT。R-5203 再现全损：推送 3 次全失败（GnuTLS -110 ×2 + timeout ×1），远端未动 f80a198、本地 827a6cb 未推送、无分叉；按手册停止循环重试、记录告警，待下轮随新提交一起推送。",
   "last_cycle_at": "2026-12-15T01:28:00+08:00",
   "downgrade_reason": null,
   "context_compressed": true,
   "push": {
-    "status": "pushed",
-    "head": "f80a198",
-    "note": "cycle 911 已落地 f80a198（本状态文件修正了 c064811 的陈旧 head）",
-    "at": "2026-12-21T19:14:00+08:00"
+    "status": "failed",
+    "head": "827a6cb",
+    "remote_head": "f80a198",
+    "note": "cycle 912 推送 3 次全失败（尝试1/2 = GnuTLS recv error -110 RC=128；尝试3 = timeout RC=124）。远端仍 f80a198（未分叉），本地 827a6cb 未推送。按手册「推送失败最多重试 2 次→持续失败记录告警，不再循环重试」处置；保留本地提交待下轮随新提交推送。",
+    "at": "2026-12-21T19:22:00+08:00"
   },
   "daily_wrap_last": "2026-12-20",
   "push_recovery": {
@@ -3027,5 +3035,6 @@
   "delivered": [
     "daily-wrap:2026-12-20"
   ],
-  "cycles": null
+  "cycles": null,
+  "alert": "代码推送持续失败（R-5203 全损，cycle 912）：GnuTLS recv error -110 ×2 + timeout ×1，远端未动 f80a198，本地 827a6cb 未推送，无分叉"
 }
