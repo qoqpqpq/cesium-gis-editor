@@ -14,7 +14,12 @@
 | 内部 `:3001` / `:5175`（真实 Host） | HTTP **200 / 2231B** |
 | 外部 `:5175`（公网入站，R-3002 已结案） | HTTP **200 / 2231B** |
 | TLS 证书 | 保持 cycle 872 续期态：`notBefore=Dec 19 15:13:55 GMT`、`notAfter=Dec 26 07:13:54 GMT`（剩余 **~5.7 天**，不紧迫） |
-| 远端确认 | `feat/auto-cycle` == `02e0942`（cycle 931 已落地）；勘察 `ls-remote` 空×1、重试 1/2 空×2 → 第 3 次即达，R-5203 瞬时窗口、预算内自愈 |
+| 远端确认 | 勘察 `feat/auto-cycle` == `02e0942`（cycle 931 已落地）；勘察 `ls-remote` 空×1、重试 1/2 空×2 → 第 3 次即达，R-5203 瞬时窗口、预算内自愈；**本轮落地 `88e0175`** |
+
+### R-5203 再现（本轮推送，预算内自愈）
+- 推送**尝试 1 失败**：`Failed to connect to github.com port 443 after 135317 ms: Couldn't connect to server`（RC=128）
+- **尝试 2 成功**：`02e0942..88e0175`（25s 退避后）；复验 `ls-remote` 第 1 次即达 `88e0175`。
+- **属重试预算内恢复**（手册允许最多 2 次退避重试），远端==本地、无分叉、无提交丢失。
 
 ## 状态
 - `state/cycle-state.json`：`current_cycle=932`、`status=skipped`、`consecutive_skips=15`、锁已释放、`push.head` 修正为 `02e0942`。
