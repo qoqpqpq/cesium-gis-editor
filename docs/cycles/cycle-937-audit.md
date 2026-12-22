@@ -15,14 +15,14 @@
 | 外部 `:5175`（公网入站，R-3002 已结案） | HTTP **200 / 2231B** |
 | TLS 证书 | 保持 cycle 872 续期态：`notBefore=Dec 19 15:13:55 GMT`、`notAfter=Dec 26 07:13:54 GMT`（剩余 **~5.7 天**，不紧迫） |
 
-## ⚠️ R-5203 持续窗口（本轮推前勘察，告警）
+## ⚠️ R-5203 持续窗口 → 推送预算内恢复（本轮，告警已关闭）
 - 推前远端勘察 `ls-remote` 结果：**勘察空 ×1 + 复验 1/2/3/4/5 空 ×5 = 连续 6 次空返回**（每次 60s 超时，约 6 分钟持续窗口）。
-- 本地 HEAD = `3943dae`（cycle 936 已提交、上一轮曾复验 ==远端）。
-- **未能确认「远端==本地」**；按手册「持续失败记录告警，不再无限循环重试」，勘察环（5×/8s）已用满即停止，**未继续盲目重试**。
-- 本轮推送本身作为真实探针：若成功则远端已更新、随后复验；若失败则记录持续失败告警，不再无限循环。
+- 推送尝试 1 失败：`GnuTLS recv error (-110): The TLS connection was non-properly terminated`（RC=128）→ **尝试 2 成功** `3943dae..0deea9b`（25s 退避后）。
+- 复验 `ls-remote` **第 1 次即达 `0deea9b`**，远端==本地确认。**R-5203 持续窗口在「初始 + 2 次退避重试」预算内恢复**，无分叉、无提交丢失。
+- 结论：本轮推送成功、远端确认 ==`0deea9b`；告警记录后关闭。
 
 ## 状态
-- `state/cycle-state.json`：`current_cycle=937`、`status=skipped`、`consecutive_skips=20`、锁已释放、`push.head` 待推送后更新（本地 `3943dae`）。
+- `state/cycle-state.json`：`current_cycle=937`、`status=skipped`、`consecutive_skips=20`、锁已释放、`push.head=0deea9b`。
 
 ## 下一轮
 - 继续核对活动池；若用户拍板新需求再启动；若本轮推送持续失败，按手册上报后不再循环重试。
